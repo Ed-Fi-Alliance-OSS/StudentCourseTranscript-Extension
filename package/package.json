@@ -2,9 +2,8 @@
   "metaEdProject": {
     "description": "Alternative course transcript model",
     "projectVersion": "1.0.0",
-    "projectName": "StudentCourseTranscript",
-    "projectExtension": "StudentCourseTranscript",
-    "namespaceName": "EdFiX"
+    "projectName": "EdFiX",
+    "projectExtension": "StudentCourseTranscript"
   },
   "scripts": {
     "start": "pushd .. && npm start && popd"
