@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <EdFiOdsPath Condition="'$(EdFiOdsPath)' == ''">$(MSBuildThisFileDirectory)../Ed-Fi-ODS</EdFiOdsPath>
+  </PropertyGroup>
+  <Import Project="$(EdFiOdsPath)/Directory.Packages.props" />
+</Project>
