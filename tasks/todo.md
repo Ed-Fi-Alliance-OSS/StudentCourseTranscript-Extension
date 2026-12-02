@@ -18,7 +18,7 @@ PR #4 (DATASTD-2736) merges, or after rebasing onto it.
 
 **Verification:**
 
-- [ ] `npm start 2>&1 | grep '"level":"error"'` prints nothing
+- [x] `npm start 2>&1 | grep '"level":"error"'` prints nothing
 - [ ] Manual check: list `package/MetaEdOutput/EdFiX/` and compare with the spec's copy map
 
 **Dependencies:** PR #4
