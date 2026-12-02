@@ -74,7 +74,7 @@ T4–T6. Everything else is sequential.
 
 ### Phase 2: CI
 
-- [ ] T4: Upload `MetaEdOutput` as an artifact in `metaed-build`
+- [x] T4: Upload `MetaEdOutput` as an artifact in `metaed-build`
 - [ ] T5: Add the `ods-codegen-build` job
 - [ ] T6: Run negative tests in CI
 
