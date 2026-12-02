@@ -6,15 +6,13 @@
         "description": "Ed-Fi Unifying Data Model",
         "projectVersion": "6.2.0",
         "projectName": "Ed-Fi",
-        "projectExtension": "",
-        "namespaceName": "EdFi"
+        "projectExtension": ""
       },
       {
         "description": "Alternative course transcript model",
         "projectVersion": "1.0.0",
-        "projectName": "StudentCourseTranscript",
-        "projectExtension": "StudentCourseTranscript",
-        "namespaceName": "EdFiX"
+        "projectName": "EdFiX",
+        "projectExtension": "StudentCourseTranscript"
       }
     ],
     "deployDirectory": "",
