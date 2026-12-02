@@ -1,0 +1,211 @@
+# Tasks: DATASTD-2737 ODS/API CodeGen and Compile PR Check
+
+See [`plan.md`](plan.md) for the dependency graph and risks, and
+[`../SPEC.md`](../SPEC.md) for the requirements.
+
+## Phase 1: Local end-to-end
+
+### Task 1: Set MetaEd plugin tech version to 7.3
+
+**Description:** Change `defaultPluginTechVersion` in `metaed-config.json`
+from `8.1` to `7.3`, so MetaEd generates ODS/API 7.3 artifacts. Do this after
+PR #4 (DATASTD-2736) merges, or after rebasing onto it.
+
+**Acceptance criteria:**
+
+- [ ] `metaed-config.json` has `"defaultPluginTechVersion": "7.3"` and no other changes
+- [ ] `package/MetaEdOutput/EdFiX/` has `ApiMetadata/ApiModel-*.json`, `Database/SQLServer/ODS`, `Database/PostgreSQL/ODS`, `XSD` (if not, update the spec's copy map)
+
+**Verification:**
+
+- [ ] `npm start 2>&1 | grep '"level":"error"'` prints nothing
+- [ ] Manual check: list `package/MetaEdOutput/EdFiX/` and compare with the spec's copy map
+
+**Dependencies:** PR #4
+
+**Files likely touched:** `metaed-config.json`
+
+**Estimated scope:** XS
+
+### Task 2: Add the `EdFi.Ods.Extensions.EdFiX` project and package config
+
+**Description:** Create the extension project from the `Ed-Fi-ODS` `v7.3.2`
+template (`Template_Project.csproj`, `assemblyMetadata.json`,
+`Marker_EdFi_Ods_Extensions_ExtensionName.cs`). Set `StandardVersion=6.2.0`,
+`ExtensionVersion=1.0.0`, `net10.0`, `TreatWarningsAsErrors=true`, and
+`ProjectReference`s through `$(EdFiOdsPath)`. Add a repo-root
+`Directory.Packages.props` (defines `EdFiOdsPath`, imports Ed-Fi-ODS's central
+versions) and a `NuGet.Config` (nuget.org, plus `EdFi.*` sent to the Ed-Fi
+feed). Ignore `Versions/`, `bin/`, `obj/` and `.tools/`. Drop the template's
+`.nuspec` item, since we don't package it.
+
+**Acceptance criteria:**
+
+- [ ] Folder and project are named `EdFi.Ods.Extensions.EdFiX`; the marker is `Marker_EdFi_Ods_Extensions_EdFiX`
+- [ ] `EdFiOdsPath` defaults to a sibling `../Ed-Fi-ODS` and can be overridden with `-p:EdFiOdsPath=...`
+- [ ] `dotnet restore` succeeds with a sibling `Ed-Fi-ODS` at `v7.3.2`
+
+**Verification:**
+
+- [ ] `dotnet restore ./EdFi.Ods.Extensions.EdFiX` exits 0
+- [ ] Manual check: `git status` shows no `bin/`, `obj/` or `Versions/`
+
+**Dependencies:** None (can start in parallel with T1)
+
+**Files likely touched:**
+
+- `EdFi.Ods.Extensions.EdFiX/EdFi.Ods.Extensions.EdFiX.csproj`
+- `EdFi.Ods.Extensions.EdFiX/assemblyMetadata.json`
+- `EdFi.Ods.Extensions.EdFiX/Marker_EdFi_Ods_Extensions_EdFiX.cs`
+- `Directory.Packages.props`, `NuGet.Config`, `.gitignore`
+
+**Estimated scope:** M
+
+### Task 3: Add `eng/Invoke-ExtensionBuild.ps1`
+
+**Description:** One script for CI and local runs. Parameters: `-EdFiOdsPath`
+(default `../Ed-Fi-ODS`), `-MetaEdOutput` (default
+`package/MetaEdOutput`), `-CodeGenVersion` (default `7.3.20183`, defined
+once). Steps: (1) clear and fill
+`EdFi.Ods.Extensions.EdFiX/Versions/1.0.0/Standard/6.2.0/Artifacts/` using the
+copy map, renaming the single `ApiModel-*.json` to `ApiModel-EXTENSION.json`;
+(2) `dotnet tool install EdFi.Suite3.Ods.CodeGen --version <v> --tool-path .tools`
+from the Ed-Fi feed (skip if already installed at that version); (3) run
+CodeGen with `-r <EdFiOdsPath> -e SQLServer --standardVersion 6.2.0
+--extensionVersion 1.0.0 --extensionPaths <project>`; (4) `dotnet build` the
+project. Use `Set-StrictMode`, `$ErrorActionPreference='Stop'`, and a
+`$LASTEXITCODE` check after every native call.
+
+**Acceptance criteria:**
+
+- [ ] With `npm start` output and a sibling `Ed-Fi-ODS` at `v7.3.2`, the script exits 0 and the build has no warnings
+- [ ] The script exits non-zero with a clear message if: `Ed-Fi-ODS` is missing, MetaEd output is missing, there isn't exactly one `ApiModel-*.json`, CodeGen fails, or the build fails
+- [ ] Re-running is idempotent, and `git status` stays clean
+
+**Verification:**
+
+- [ ] `pwsh ./eng/Invoke-ExtensionBuild.ps1` passes locally
+- [ ] `pwsh ./eng/Invoke-ExtensionBuild.ps1 -EdFiOdsPath /nonexistent` fails fast
+- [ ] Manual check: generated `.cs` / `.hbm.xml` exist under `Versions/`
+
+**Dependencies:** T1, T2
+
+**Files likely touched:** `eng/Invoke-ExtensionBuild.ps1`, possibly the csproj (fixes found on first run)
+
+**Estimated scope:** S
+
+## Checkpoint A: local proof
+
+- [ ] `npm start` clean, and the T3 script passes end-to-end
+- [ ] `git status` clean after the run
+- [ ] Human review before changing CI
+
+## Phase 2: CI
+
+### Task 4: Upload `MetaEdOutput` as an artifact in `metaed-build`
+
+**Description:** Add an `actions/upload-artifact` step (pinned by SHA from the
+Ed-Fi allowlist) after `npm start` that uploads `package/MetaEdOutput` as
+artifact `MetaEdOutput`.
+
+**Acceptance criteria:**
+
+- [ ] The artifact appears on the workflow run and can be downloaded
+- [ ] The step fails if the folder is missing (`if-no-files-found: error`)
+
+**Verification:**
+
+- [ ] Push; the PR #5 run shows the `MetaEdOutput` artifact
+
+**Dependencies:** T1
+
+**Files likely touched:** `.github/workflows/on-pullrequest.yml`
+
+**Estimated scope:** XS
+
+### Task 5: Add the `ods-codegen-build` job
+
+**Description:** New job with `needs: metaed-build`. Steps: check out this repo
+into `StudentCourseTranscript-Extension/`; sparse-check-out
+`Ed-Fi-Alliance-OSS/Ed-Fi-ODS` at `e489317ea77f245aff99d57374165c238848f9a0`
+into `Ed-Fi-ODS/` (`Application/` + root props/config files); download the
+`MetaEdOutput` artifact into `package/MetaEdOutput`; `actions/setup-dotnet`
+10.0.x (plus any runtime the CodeGen tool needs, per T3); cache `~/.nuget/packages`;
+run `pwsh ./eng/Invoke-ExtensionBuild.ps1`. All actions pinned by SHA; keep
+`permissions: read-all`; no secrets.
+
+**Acceptance criteria:**
+
+- [ ] The job is green on PR #5
+- [ ] It uses only SHA-pinned actions and no secrets
+
+**Verification:**
+
+- [ ] PR #5 checks: `ods-codegen-build` passes
+- [ ] Manual check: the second run hits the NuGet cache
+
+**Dependencies:** T3, T4
+
+**Files likely touched:** `.github/workflows/on-pullrequest.yml`
+
+**Estimated scope:** S
+
+### Task 6: Run negative tests in CI
+
+**Description:** Prove the job fails when it should. On throwaway commits
+(reverted afterwards): (a) remove an entity or descriptor that
+`StudentCourseTranscript` references, e.g. drop `CourseSequence` from the
+Domain and its file, and confirm the job fails; (b) add a deliberate compiler
+warning to the marker file, and confirm the build fails. Record the run links.
+
+**Acceptance criteria:**
+
+- [ ] Both runs fail at the expected step
+- [ ] Both commits are reverted; the branch is green again
+- [ ] Run links are in the PR #5 description
+
+**Verification:**
+
+- [ ] Workflow run pages show the failures; the latest run is green
+
+**Dependencies:** T5
+
+**Files likely touched:** none kept
+
+**Estimated scope:** XS
+
+## Checkpoint B: CI proof
+
+- [ ] PR #5 checks green; `MetaEdOutput` artifact downloadable
+- [ ] Negative-test links recorded
+
+## Phase 3: Docs
+
+### Task 7: Update README.md and AGENTS.md
+
+**Description:** Document the sibling-clone layout (`Ed-Fi-ODS` at
+`v7.3.2`), prerequisites (Node 24, .NET 10 SDK, PowerShell 7), the local
+command sequence, and what the PR checks verify. In AGENTS.md, add the new
+build command and a note that `Versions/` is generated.
+
+**Acceptance criteria:**
+
+- [ ] A new developer can follow the README from clone to a passing local run
+- [ ] AGENTS.md lists the new command and the generated paths not to edit
+
+**Verification:**
+
+- [ ] Manual check: follow the README steps verbatim
+- [ ] markdownlint passes on both files
+
+**Dependencies:** T3 (script interface)
+
+**Files likely touched:** `README.md`, `AGENTS.md`
+
+**Estimated scope:** S
+
+## Checkpoint C: complete
+
+- [ ] All 9 spec success criteria met
+- [ ] `/review-model-pr` run
+- [ ] PR #5 marked ready for review
