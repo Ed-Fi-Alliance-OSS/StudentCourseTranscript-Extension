@@ -111,7 +111,7 @@ artifact `MetaEdOutput`.
 **Acceptance criteria:**
 
 - [ ] The artifact appears on the workflow run and can be downloaded
-- [ ] The step fails if the folder is missing (`if-no-files-found: error`)
+- [x] The step fails if the folder is missing (`if-no-files-found: error`)
 
 **Verification:**
 
