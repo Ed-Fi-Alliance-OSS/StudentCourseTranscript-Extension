@@ -87,7 +87,7 @@ T4–T6. Everything else is sequential.
 
 ### Phase 3: Docs
 
-- [ ] T7: Update README.md and AGENTS.md
+- [x] T7: Update README.md and AGENTS.md
 - [ ] T8: Revisit the interim NU1902/NU1903 (`WarningsNotAsErrors`) decision before merge
 
 ### Checkpoint C: complete
