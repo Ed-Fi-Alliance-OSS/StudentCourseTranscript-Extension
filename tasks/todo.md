@@ -79,7 +79,7 @@ T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPref
 
 **Acceptance criteria:**
 
-- [ ] With `npm start` output and a sibling `Ed-Fi-ODS` at `v7.3.2`, the script exits 0 and the build has no warnings
+- [ ] With `npm start` output and a sibling `Ed-Fi-ODS` at `v7.3.2`, the script exits 0 and the build has no warnings other than the accepted NU1903 audit warnings (see T8)
 - [ ] The script exits non-zero with a clear message if: `Ed-Fi-ODS` is missing, MetaEd output is missing, there isn't exactly one `ApiModel-*.json`, CodeGen fails, or the build fails
 - [ ] Re-running is idempotent, and `git status` stays clean
 
