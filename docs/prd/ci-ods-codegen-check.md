@@ -124,8 +124,8 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 ### Fail-fast inputs
 
 - **FR-16.** Before changing anything, the script checks its inputs: that
-  the Ed-Fi-ODS folder exists (its contents are not checked), the MetaEd output, each MetaEd output folder it copies
-  (present and non-empty), and that exactly one API model file is present.
+  the Ed-Fi-ODS folder exists (its contents are not checked), the MetaEd
+  output, each MetaEd output folder it copies (present and non-empty), and that exactly one API model file is present.
   Each failure stops the script with a non-zero exit code and a message that
   names the problem, and the remedy where one exists. The Ed-Fi-ODS folder
   name must be exactly `Ed-Fi-ODS` (the check is case-sensitive).
