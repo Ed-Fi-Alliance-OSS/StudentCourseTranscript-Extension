@@ -32,7 +32,8 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 2. Fail the check on any MetaEd error, CodeGen error, compiler error or build
    warning (including NuGet restore warnings), apart from the interim
    exemption in FR-8.
-3. Let developers reproduce the CI result locally with one script.
+3. Let developers reproduce the CI result locally with one script, after
+   running `npm start`.
 4. Let reviewers inspect the MetaEd output of a pull request.
 5. Keep the check deterministic where practical, free of secrets, and run
    with read-only token permissions (`permissions: read-all`).
@@ -77,7 +78,8 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
   restore warnings, fails the build, except the interim exemption in FR-8.
   As observed, the Ed-Fi-ODS projects that the extension references set
   warnings-as-errors themselves, so their warnings fail the build too. This
-  is why the exemption in FR-8 has to be global.
+  is why the current exemption in FR-8 is global; whether it can be
+  narrowed is open (see section 9).
 - **FR-8.** (Interim, see section 9.) The build is run with the global
   property `-p:WarningsNotAsErrors=NU1902;NU1903` (the script escapes the
   semicolon as `%3B`). Those two NuGet audit
@@ -125,7 +127,8 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 
 - **FR-16.** Before changing anything, the script checks its inputs: that
   the Ed-Fi-ODS folder exists (its contents are not checked), the MetaEd
-  output, each MetaEd output folder it copies (present and non-empty), and that exactly one API model file is present.
+  output, each MetaEd output folder it copies (present and non-empty), and
+  that exactly one API model file is present.
   Each failure stops the script with a non-zero exit code and a message that
   names the problem, and the remedy where one exists. The Ed-Fi-ODS folder
   name must be exactly `Ed-Fi-ODS` (the check is case-sensitive).
@@ -163,7 +166,7 @@ Runs are in
 
 | # | Criterion | Requirements | Verification |
 | --- | --- | --- | --- |
-| AC-1 | The check is green on the current model. | FR-1, FR-2, FR-4, FR-6 | [Run 47032236606](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47032236606): final build 0 errors, only NU1902/NU1903 warnings. |
+| AC-1 | The check is green on the current model. | FR-1, FR-2, FR-4 | [Run 47032236606](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47032236606): final build 0 errors, only NU1902/NU1903 warnings. |
 | AC-2 | A broken model reference fails the MetaEd stage. | FR-3 | Negative test, run 47031659076 failed in `metaed-build`. |
 | AC-3 | A compiler warning fails the build. | FR-6, FR-7 | Negative test, run 47031797238 failed on warning CS0219. |
 | AC-4 | CodeGen and build failures exit non-zero. | FR-4, FR-17 | Run 47021440807: CodeGen exited 1 ("Unable to find version 6.2.0 model definitions"), which covers FR-4. Run 47024171829: `dotnet build` failed with a restore error (NU1100). FR-6 is covered only by AC-3 (CS0219 treated as an error). There is no dedicated compiler-error negative test. |
@@ -203,7 +206,8 @@ configuration) are in [ADR 0001](../adr/0001-ci-ods-codegen-check.md).
 
 The extension targets Data Standard 6.2. Ed-Fi-ODS v7.3.2 ships no 6.2.0
 core model, so CodeGen cannot run against 6.2.0. As an interim measure the
-MetaEd build (`metaed-config.json`), `package.json`, the C# project's
+MetaEd build (`metaed-config.json`), `package.json`, `package-lock.json`,
+the C# project's
 `StandardVersion` default and `$StandardVersion` in
 `eng/Invoke-ExtensionBuild.ps1` use the published 6.1 model.
 The product owner has stated the extension has no hard requirement for 6.2,
