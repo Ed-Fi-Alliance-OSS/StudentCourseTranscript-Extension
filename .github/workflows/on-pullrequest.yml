@@ -73,6 +73,13 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      # The runner image also has SDK 11, which `dotnet` would pick. Pin 10 for
+      # this job with a global.json in the workspace root (the parent of both
+      # checkouts), so nothing is added to either repository.
+      - name: Pin .NET 10 SDK for this job
+        shell: bash
+        run: echo '{"sdk":{"version":"10.0.100","rollForward":"latestFeature"}}' > "$GITHUB_WORKSPACE/global.json"
+
       - name: Cache NuGet packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
