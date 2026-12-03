@@ -161,13 +161,13 @@ warning to the marker file, and confirm the build fails. Record the run links.
 
 **Acceptance criteria:**
 
-- [ ] Both runs fail at the expected step
-- [ ] Both commits are reverted; the branch is green again
+- [x] Both runs fail at the expected step
+- [x] Both commits are reverted; the branch is green again
 - [ ] Run links are in the PR #5 description
 
 **Verification:**
 
-- [ ] Workflow run pages show the failures; the latest run is green
+- [x] Workflow run pages show the failures; the latest run is green
 
 **Dependencies:** T5
 
