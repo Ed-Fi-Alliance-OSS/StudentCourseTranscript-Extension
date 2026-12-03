@@ -40,3 +40,46 @@ jobs:
           name: MetaEdOutput
           path: package/MetaEdOutput
           if-no-files-found: error
+
+  ods-codegen-build:
+    name: Run ODS/API CodeGen and build the extension
+    needs: metaed-build
+    runs-on: ubuntu-latest
+    env:
+      ED_FI_ODS_SHA: e489317ea77f245aff99d57374165c238848f9a0 # Ed-Fi-ODS v7.3.2
+    steps:
+      - name: Checkout extension repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: StudentCourseTranscript-Extension
+
+      - name: Checkout Ed-Fi-ODS (sparse)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Ed-Fi-Alliance-OSS/Ed-Fi-ODS
+          ref: e489317ea77f245aff99d57374165c238848f9a0 # v7.3.2
+          path: Ed-Fi-ODS
+          sparse-checkout: Application
+          sparse-checkout-cone-mode: true
+
+      - name: Download MetaEd output
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: MetaEdOutput
+          path: StudentCourseTranscript-Extension/package/MetaEdOutput
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('StudentCourseTranscript-Extension/Directory.Packages.props') }}-${{ env.ED_FI_ODS_SHA }}
+
+      - name: Run CodeGen and build the extension
+        shell: pwsh
+        working-directory: StudentCourseTranscript-Extension
+        run: ./eng/Invoke-ExtensionBuild.ps1
