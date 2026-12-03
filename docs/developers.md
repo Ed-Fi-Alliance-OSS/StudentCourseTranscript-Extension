@@ -58,12 +58,12 @@ warnings as errors. To run the same steps locally you need:
 - PowerShell 7 (`pwsh`)
 - .NET SDK 10 or later (CI pins SDK 10)
 - the `Ed-Fi-ODS` repository cloned next to this one, in a folder named exactly
-  `Ed-Fi-ODS`, checked out at tag `v7.3.2`
-  (`e489317ea77f245aff99d57374165c238848f9a0`) to match CI
+  `Ed-Fi-ODS`, checked out at tag `v7.3.2-patch1`
+  (`b490b0a260bd671b4dfde943efa22764c45aa579`) to match CI
 
 ```shell
 git clone https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS.git ../Ed-Fi-ODS
-git -C ../Ed-Fi-ODS checkout e489317ea77f245aff99d57374165c238848f9a0
+git -C ../Ed-Fi-ODS checkout b490b0a260bd671b4dfde943efa22764c45aa579
 ```
 
 Then build the model and run the script from the repository root:
@@ -82,7 +82,7 @@ files (`Versions/`, `bin/`, `obj/`, `.tools/`) are git-ignored.
   MetaEd; it only runs CodeGen and the compile. Run `npm start` after every
   change to the `.metaed` files.
 - **CodeGen or the build fails on a different Ed-Fi-ODS version.** Check out
-  `Ed-Fi-ODS` at `v7.3.2` (`e489317ea77f245aff99d57374165c238848f9a0`) to match
+  `Ed-Fi-ODS` at `v7.3.2-patch1` (`b490b0a260bd671b4dfde943efa22764c45aa579`) to match
   CI.
 - **The script stops before CodeGen.** It checks its inputs first: the
   `Ed-Fi-ODS` folder (exact, case-sensitive name), the MetaEd output folders,
@@ -99,7 +99,7 @@ and can also be run manually. Its jobs:
    attacks.
 2. `metaed-build`: `npm ci` and `npm start`, then uploads the MetaEd output as
    an artifact (kept for 7 days).
-3. `ods-codegen-build`: checks out `Ed-Fi-ODS` at `v7.3.2` and runs
+3. `ods-codegen-build`: checks out `Ed-Fi-ODS` at `v7.3.2-patch1` and runs
    `eng/Invoke-ExtensionBuild.ps1` on that artifact.
 
 A MetaEd error, a CodeGen failure or a compiler warning fails the check.

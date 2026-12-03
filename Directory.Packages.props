@@ -5,6 +5,6 @@
   <Import Project="$(EdFiOdsPath)/Directory.Packages.props" Condition="Exists('$(EdFiOdsPath)/Directory.Packages.props')" />
   <Target Name="EnsureEdFiOdsExists" BeforeTargets="CollectPackageReferences;_GenerateRestoreGraph;Restore;Build">
     <Error Condition="!Exists('$(EdFiOdsPath)/Directory.Packages.props')"
-           Text="Ed-Fi-ODS not found at '$(EdFiOdsPath)'. Clone Ed-Fi-ODS (tag v7.3.2) as a sibling folder or pass -p:EdFiOdsPath=&lt;path&gt;." />
+           Text="Ed-Fi-ODS not found at '$(EdFiOdsPath)'. Clone Ed-Fi-ODS (tag v7.3.2-patch1) as a sibling folder or pass -p:EdFiOdsPath=&lt;path&gt;." />
   </Target>
 </Project>

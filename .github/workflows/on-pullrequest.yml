@@ -47,7 +47,7 @@ jobs:
     needs: metaed-build
     runs-on: ubuntu-latest
     env:
-      ED_FI_ODS_SHA: e489317ea77f245aff99d57374165c238848f9a0 # Ed-Fi-ODS v7.3.2
+      ED_FI_ODS_SHA: b490b0a260bd671b4dfde943efa22764c45aa579 # Ed-Fi-ODS v7.3.2-patch1
     steps:
       - name: Checkout extension repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

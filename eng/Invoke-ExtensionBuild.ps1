@@ -4,7 +4,7 @@
     compiles the project. Used by CI and for local runs.
 
 .PARAMETER EdFiOdsPath
-    Path to an Ed-Fi-ODS checkout (v7.3.2). The folder must be named
+    Path to an Ed-Fi-ODS checkout (v7.3.2-patch1). The folder must be named
     'Ed-Fi-ODS' because CodeGen walks up from it looking for that name.
     Default: ../Ed-Fi-ODS relative to the repo root. A relative value that you
     pass is resolved against the current directory.
@@ -72,7 +72,7 @@ $EdFiOdsPath  = Resolve-InputPath $EdFiOdsPath '../Ed-Fi-ODS'
 $MetaEdOutput = Resolve-InputPath $MetaEdOutput 'package/MetaEdOutput'
 
 if (-not (Test-Path -LiteralPath $EdFiOdsPath -PathType Container)) {
-    throw "Ed-Fi-ODS checkout not found at '$EdFiOdsPath'. Clone Ed-Fi-ODS (tag v7.3.2) next to this repo or pass -EdFiOdsPath."
+    throw "Ed-Fi-ODS checkout not found at '$EdFiOdsPath'. Clone Ed-Fi-ODS (tag v7.3.2-patch1) next to this repo or pass -EdFiOdsPath."
 }
 if ((Split-Path $EdFiOdsPath -Leaf) -cne 'Ed-Fi-ODS') {
     throw "EdFiOdsPath '$EdFiOdsPath' must be a folder named 'Ed-Fi-ODS'; CodeGen walks up from it looking for that name."

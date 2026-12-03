@@ -87,7 +87,7 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
   codes are therefore not errors for any project in the build graph,
   whichever package raises them. Today they come from MessagePack 3.1.4,
   Microsoft.OpenApi.Readers 1.6.28 and System.Security.Cryptography.Pkcs
-  9.0.4 through the Ed-Fi-ODS v7.3.2 projects.
+  9.0.4 through the Ed-Fi-ODS v7.3.2 projects (v7.3.2-patch1 raises these versions; unverified in CI).
   NU1902 first appeared in the extension project's own restore of those
   transitive packages. No other warning code is exempt.
 
@@ -138,7 +138,7 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 
 ### Pinned versions, secrets and permissions
 
-- **FR-18.** The Ed-Fi-ODS ref (v7.3.2, by commit SHA) and the CodeGen
+- **FR-18.** The Ed-Fi-ODS ref (v7.3.2-patch1, by commit SHA) and the CodeGen
   version (7.3.20183) are each defined in one place. Other pins are listed
   in NFR-1.
 - **FR-19.** Every third-party GitHub Action added by this check is pinned by
@@ -189,7 +189,7 @@ NFR-4 is verified by review only.
 
 | Dependency | Version or detail | Notes |
 | --- | --- | --- |
-| Ed-Fi-ODS | tag v7.3.2 (commit `e489317ea77f245aff99d57374165c238848f9a0`) | Public repository. Provides core model definitions for Data Standard 4.0.0, 5.2.0 and 6.1.0 only (verified at tag v7.3.2). |
+| Ed-Fi-ODS | tag v7.3.2-patch1 (commit `b490b0a260bd671b4dfde943efa22764c45aa579`) | Public repository. Provides core model definitions for Data Standard 4.0.0, 5.2.0 and 6.1.0 only (verified at tags v7.3.2 and v7.3.2-patch1). |
 | CodeGen | `EdFi.Suite3.Ods.CodeGen` 7.3.20183 | .NET tool from the Ed-Fi Azure Artifacts feed. |
 | Package feeds | nuget.org and the Ed-Fi Azure Artifacts feed | Public, no credentials. |
 | .NET SDK | 10 | The extension project targets `net10.0`. |
@@ -205,7 +205,7 @@ configuration) are in [ADR 0001](../adr/0001-ci-ods-codegen-check.md).
 
 ### Data Standard 6.1 build target versus 6.2 goal
 
-The extension targets Data Standard 6.2. Ed-Fi-ODS v7.3.2 ships no 6.2.0
+The extension targets Data Standard 6.2. Ed-Fi-ODS v7.3.2 and v7.3.2-patch1 ship no 6.2.0
 core model, so CodeGen cannot run against 6.2.0. As an interim measure the
 MetaEd build (`metaed-config.json`), `package.json`, `package-lock.json`,
 the C# project's

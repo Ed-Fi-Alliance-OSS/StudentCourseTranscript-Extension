@@ -50,10 +50,16 @@ were tried.
 ### 1. Target ODS/API 7.3 with a pinned Ed-Fi-ODS and a pinned CodeGen
 
 **Decision.** Target ODS/API 7.3. Set MetaEd `defaultPluginTechVersion` to
-`7.3` in `metaed-config.json`. Pin Ed-Fi-ODS to tag `v7.3.2`, referenced in the
-workflow by commit `e489317ea77f245aff99d57374165c238848f9a0`. Use the NuGet
+`7.3` in `metaed-config.json`. Pin Ed-Fi-ODS to tag `v7.3.2-patch1`, referenced in the
+workflow by commit `b490b0a260bd671b4dfde943efa22764c45aa579`. Use the NuGet
 tool `EdFi.Suite3.Ods.CodeGen` pinned to `7.3.20183` from the Ed-Fi Azure
 Artifacts feed. The CodeGen version is defined once, in the build script.
+
+*Update 2026-12-03.* The pin moved from tag `v7.3.2` (commit
+`e489317ea77f245aff99d57374165c238848f9a0`) to `v7.3.2-patch1` at the user's
+request. The patch tag reportedly fixes the NU1902/NU1903 audit warnings; that
+is not yet confirmed in CI. The NU1902/NU1903 exemption in Decision 9 is
+unchanged, and whether to remove it is a separate pending decision.
 
 **Rationale.** MetaEd output, CodeGen, the Ed-Fi-ODS project references and the
 runtime naming conventions have to agree with one ODS/API line. Pinning the
@@ -76,8 +82,8 @@ and `package.json` use `@edfi/ed-fi-model-6.1`, the csproj sets
 `StandardVersion` 6.1.0, and the script passes `--standardVersion 6.1.0`. The
 product owner chose this interim.
 
-**Rationale.** Ed-Fi-ODS `v7.3.2` ships core model definitions only for
-Data Standard 4.0.0, 5.2.0 and 6.1.0, so CodeGen fails with
+**Rationale.** Ed-Fi-ODS `v7.3.2-patch1` (like `v7.3.2` before it) ships core model
+definitions only for Data Standard 4.0.0, 5.2.0 and 6.1.0, so CodeGen fails with
 `--standardVersion 6.2.0`. The extension has no hard requirement for 6.2 that
 the check needs to prove.
 
@@ -400,7 +406,7 @@ Windows or macOS.
 
 - NU1902/NU1903 exception could hide vulnerable dependencies if left in place
   without a decision.
-- Version drift: CodeGen `7.3.20183` is a separate build from the `v7.3.2`
+- Version drift: CodeGen `7.3.20183` is a separate build from the `v7.3.2-patch1`
   source, and the roll-forward setting hides a runtime mismatch.
 - Runner image changes (default SDK) can break the SDK pin.
 
@@ -421,7 +427,7 @@ Windows or macOS.
 
 - Requirements: `docs/prd/ci-ods-codegen-check.md`
 - Jira: [DATASTD-2737](https://edfi.atlassian.net/browse/DATASTD-2737)
-- [Ed-Fi-ODS v7.3.2](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS/tree/v7.3.2)
+- [Ed-Fi-ODS v7.3.2-patch1](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS/tree/v7.3.2-patch1)
 - Implementation: `.github/workflows/on-pullrequest.yml`,
   `eng/Invoke-ExtensionBuild.ps1`, `EdFi.Ods.Extensions.EdFiX/`,
   `Directory.Packages.props`, `NuGet.Config`, `metaed-config.json`
