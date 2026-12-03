@@ -86,7 +86,7 @@ T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPref
 **Verification:**
 
 - [ ] `pwsh ./eng/Invoke-ExtensionBuild.ps1` passes locally
-- [ ] `pwsh ./eng/Invoke-ExtensionBuild.ps1 -EdFiOdsPath /nonexistent` fails fast
+- [x] `pwsh ./eng/Invoke-ExtensionBuild.ps1 -EdFiOdsPath /nonexistent` fails fast
 - [ ] Manual check: generated `.cs` / `.hbm.xml` exist under `Versions/`
 
 **Dependencies:** T1, T2
