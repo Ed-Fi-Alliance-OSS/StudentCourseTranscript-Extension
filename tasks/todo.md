@@ -81,11 +81,11 @@ T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPref
 
 - [x] With `npm start` output and a sibling `Ed-Fi-ODS` at `v7.3.2`, the script exits 0 and the build has no warnings other than the accepted NU1902/NU1903 audit warnings (see T8)
 - [x] The script exits non-zero with a clear message if: `Ed-Fi-ODS` is missing, MetaEd output is missing, there isn't exactly one `ApiModel-*.json`, CodeGen fails, or the build fails (Ed-Fi-ODS and ApiModel cases run locally; MetaEd output missing: CI run 47020795282; CodeGen failure: 47021440807; build failure: 47024171829)
-- [ ] Re-running is idempotent, and `git status` stays clean
+- [x] Re-running is idempotent, and `git status` stays clean
 
 **Verification:**
 
-- [ ] `pwsh ./eng/Invoke-ExtensionBuild.ps1` passes locally
+- [x] `pwsh ./eng/Invoke-ExtensionBuild.ps1` passes locally
 - [x] `pwsh ./eng/Invoke-ExtensionBuild.ps1 -EdFiOdsPath /nonexistent` fails fast
 - [x] Manual check: generated `.cs` / `.hbm.xml` exist under `Versions/`
 
@@ -97,9 +97,9 @@ T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPref
 
 ## Checkpoint A: local proof
 
-- [ ] `npm start` clean, and the T3 script passes end-to-end
-- [ ] `git status` clean after the run
-- [ ] Human review before changing CI
+- [x] `npm start` clean, and the T3 script passes end-to-end
+- [x] `git status` clean after the run
+- [x] Human review before changing CI
 
 ## Phase 2: CI
 
