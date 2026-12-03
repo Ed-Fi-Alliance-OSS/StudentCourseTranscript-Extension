@@ -34,7 +34,7 @@ $StandardVersion  = '6.1.0'
 $ExtensionVersion = '1.0.0'
 $ExtensionName    = 'EdFiX'
 $ProjectName      = 'EdFi.Ods.Extensions.EdFiX'
-# Interim decision (SPEC Decisions "NuGet audit (NU1902/NU1903)", revisit in T8).
+# Interim; see docs/adr/0001-ci-ods-codegen-check.md, Decision 9.
 $BuildWarningFlag = '-p:WarningsNotAsErrors=NU1902%3BNU1903'
 
 # ---- Paths: derived from the script location, never from the cwd ----------
