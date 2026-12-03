@@ -30,7 +30,7 @@ $ErrorActionPreference = 'Stop'
 # ---- Constants (each defined once) ----------------------------------------
 $CodeGenPackage   = 'EdFi.Suite3.Ods.CodeGen'
 $CodeGenCommand   = 'EdFi.Ods.CodeGen'
-$StandardVersion  = '6.2.0'
+$StandardVersion  = '6.1.0'
 $ExtensionVersion = '1.0.0'
 $ProjectName      = 'EdFi.Ods.Extensions.EdFiX'
 # Interim decision (SPEC Decisions "NuGet audit (NU1903)", revisit in T8).

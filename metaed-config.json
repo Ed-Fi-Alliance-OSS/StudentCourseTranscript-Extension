@@ -4,7 +4,7 @@
     "projects": [
       {
         "description": "Ed-Fi Unifying Data Model",
-        "projectVersion": "6.2.0",
+        "projectVersion": "6.1.0",
         "projectName": "Ed-Fi",
         "projectExtension": "",
         "namespaceName": "EdFi"
@@ -21,7 +21,7 @@
     "pluginTechVersion": {},
     "allianceMode": true,
     "projectPaths": [
-      "./node_modules/@edfi/ed-fi-model-6.2",
+      "./node_modules/@edfi/ed-fi-model-6.1",
       "./package"
     ],
     "artifactDirectory": "./MetaEdOutput"
