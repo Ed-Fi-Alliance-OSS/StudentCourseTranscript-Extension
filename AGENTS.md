@@ -36,6 +36,10 @@ npm start 2>&1 | grep '"level":"error"'
 
 - Logs are JSON lines; treat any `{"level":"error"...}` line as a build failure.
 - CLI help: `node node_modules/@edfi/metaed-console/dist/index.js --help`
+- CI also runs ODS/API CodeGen and compiles the C# extension
+  (`eng/Invoke-ExtensionBuild.ps1`). Local setup and troubleshooting are in
+  `docs/developers.md`. `README.md` describes the extension, not the
+  developer workflow.
 - When you finish a turn, a Stop hook (`.claude/hooks/metaed-build.mjs`)
   runs the build if `.metaed` files have uncommitted changes not yet built, so you do not need to
   run it yourself. A block means the build reported errors: fix them.

@@ -1,11 +1,96 @@
-# Technical Documentation for the StudentCourseTranscript Extension
+# Developer Documentation for the StudentCourseTranscript Extension
 
-<!-- 
-placeholder: this file will need to provide notes for engineers working on the rep, whereas the parent README.md
-provides details about the repository and the extension. 
+This page is for engineers working on this repository. For what the extension
+is, see the [README](../README.md). For the CI design, see the
+[PRD](prd/ci-ods-codegen-check.md) and
+[ADR 0001](adr/0001-ci-ods-codegen-check.md).
 
-Troubleshooting when running Invoke-ExtensionBuild.ps1 locally should include:
+## Repository layout
 
-- It does not run the MetaEd build process for you - just the C# code generation. You need to call `npm start` to run the MetaEd build after every change made to the .metaed files.
-- The `Ed-Fi-ODS` repository must be cloned locally, and should be checked out at commit `e489317ea77f245aff99d57374165c238848f9a0` (version 7.3.2) in order to match the CI environment.
- -->
+- `package/`: the MetaEd extension sources (namespace `EdFiX`), one folder per
+  entity type.
+- `metaed-config.json`: builds the Ed-Fi core model and this extension
+  together.
+- `EdFi.Ods.Extensions.EdFiX/`: the C# extension project that ODS/API CodeGen
+  fills and that CI compiles.
+- `eng/Invoke-ExtensionBuild.ps1`: runs CodeGen and the compile, in CI and
+  locally.
+
+> **Data Standard version.** The extension targets Data Standard 6.2, but for
+> now the build uses the published 6.1 model, because ODS/API 7.3 has no 6.2.0
+> core model for CodeGen. See ADR 0001, Decision 2, for every file that holds
+> 6.1.
+
+## Editing the model
+
+When editing in VS Code, open the `package` folder in a workspace along with
+the `Ed-Fi-Model` folder, checked out at branch `DS-6.2-ME-3.x`.
+
+## Building the model with MetaEd
+
+To check that your `.metaed` files build without errors or warnings, either
+use the Build button in MetaEd, or run the command line build (requires
+Node.js). The `@edfi` packages come from the Ed-Fi Azure Artifacts npm feed,
+set in `.npmrc`.
+
+```shell
+npm ci       # install packages
+npm start    # build; output is in package/MetaEdOutput/
+```
+
+Logs are JSON lines. Treat any `"level":"error"` line as a failure:
+
+```shell
+npm start 2>&1 | grep '"level":"error"'
+```
+
+## Generating and compiling the C# extension
+
+CI runs ODS/API 7.3 CodeGen on the MetaEd output and compiles the result with
+warnings as errors. To run the same steps locally you need:
+
+- PowerShell 7 (`pwsh`)
+- .NET SDK 10 or later (CI pins SDK 10)
+- the `Ed-Fi-ODS` repository cloned next to this one, in a folder named exactly
+  `Ed-Fi-ODS`, checked out at tag `v7.3.2`
+  (`e489317ea77f245aff99d57374165c238848f9a0`) to match CI
+
+```shell
+git clone https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS.git ../Ed-Fi-ODS
+git -C ../Ed-Fi-ODS checkout e489317ea77f245aff99d57374165c238848f9a0
+```
+
+Then build the model and run the script from the repository root:
+
+```shell
+npm start
+pwsh ./eng/Invoke-ExtensionBuild.ps1
+```
+
+Use `-EdFiOdsPath` and `-MetaEdOutput` to point at other locations. Generated
+files (`Versions/`, `bin/`, `obj/`, `.tools/`) are git-ignored.
+
+### Troubleshooting
+
+- **Changes to `.metaed` files are not picked up.** The script does not run
+  MetaEd; it only runs CodeGen and the compile. Run `npm start` after every
+  change to the `.metaed` files.
+- **CodeGen or the build fails on a different Ed-Fi-ODS version.** Check out
+  `Ed-Fi-ODS` at `v7.3.2` (`e489317ea77f245aff99d57374165c238848f9a0`) to match
+  CI.
+- **The script stops before CodeGen.** It checks its inputs first: the
+  `Ed-Fi-ODS` folder (exact, case-sensitive name), the MetaEd output folders,
+  and exactly one API model file. The message names the problem.
+- **NU1902 or NU1903 warnings.** Known advisories in ODS/API 7.3 dependencies.
+  They are exempted for now; see ADR 0001, Decision 9.
+
+## Pull request checks
+
+The "On Pull Request" workflow runs for pull requests to `DS-*` branches:
+
+1. `metaed-build`: `npm ci` and `npm start`, then uploads the MetaEd output as
+   an artifact (kept for 7 days).
+2. `ods-codegen-build`: checks out `Ed-Fi-ODS` at `v7.3.2` and runs
+   `eng/Invoke-ExtensionBuild.ps1` on that artifact.
+
+A MetaEd error, a CodeGen failure or a compiler warning fails the check.
