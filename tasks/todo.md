@@ -79,7 +79,7 @@ T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPref
 
 **Acceptance criteria:**
 
-- [ ] With `npm start` output and a sibling `Ed-Fi-ODS` at `v7.3.2`, the script exits 0 and the build has no warnings other than the accepted NU1902/NU1903 audit warnings (see T8)
+- [x] With `npm start` output and a sibling `Ed-Fi-ODS` at `v7.3.2`, the script exits 0 and the build has no warnings other than the accepted NU1902/NU1903 audit warnings (see T8)
 - [ ] The script exits non-zero with a clear message if: `Ed-Fi-ODS` is missing, MetaEd output is missing, there isn't exactly one `ApiModel-*.json`, CodeGen fails, or the build fails
 - [ ] Re-running is idempotent, and `git status` stays clean
 
@@ -87,7 +87,7 @@ T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPref
 
 - [ ] `pwsh ./eng/Invoke-ExtensionBuild.ps1` passes locally
 - [x] `pwsh ./eng/Invoke-ExtensionBuild.ps1 -EdFiOdsPath /nonexistent` fails fast
-- [ ] Manual check: generated `.cs` / `.hbm.xml` exist under `Versions/`
+- [x] Manual check: generated `.cs` / `.hbm.xml` exist under `Versions/`
 
 **Dependencies:** T1, T2
 
@@ -137,12 +137,12 @@ run `pwsh ./eng/Invoke-ExtensionBuild.ps1`. All actions pinned by SHA; keep
 
 **Acceptance criteria:**
 
-- [ ] The job is green on PR #5
-- [ ] It uses only SHA-pinned actions and no secrets
+- [x] The job is green on PR #5
+- [x] It uses only SHA-pinned actions and no secrets
 
 **Verification:**
 
-- [ ] PR #5 checks: `ods-codegen-build` passes
+- [x] PR #5 checks: `ods-codegen-build` passes
 - [ ] Manual check: the second run hits the NuGet cache
 
 **Dependencies:** T3, T4
