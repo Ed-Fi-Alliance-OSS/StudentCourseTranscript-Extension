@@ -57,7 +57,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Ed-Fi-Alliance-OSS/Ed-Fi-ODS
-          ref: e489317ea77f245aff99d57374165c238848f9a0 # v7.3.2
+          ref: ${{ env.ED_FI_ODS_SHA }}
           path: Ed-Fi-ODS
           sparse-checkout: Application
           sparse-checkout-cone-mode: true

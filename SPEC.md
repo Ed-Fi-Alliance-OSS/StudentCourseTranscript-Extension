@@ -88,7 +88,8 @@ pwsh ./eng/Invoke-ExtensionBuild.ps1
 pwsh ./eng/Invoke-ExtensionBuild.ps1 -EdFiOdsPath /path/to/Ed-Fi-ODS -MetaEdOutput ./package/MetaEdOutput
 
 # Compile only, after CodeGen has run
-dotnet build ./EdFi.Ods.Extensions.EdFiX -p:WarningsNotAsErrors=NU1902%3BNU1903     # or add -p:EdFiOdsPath=/abs/path/to/Ed-Fi-ODS
+# RestoreConfigFile: the extension and the Ed-Fi-ODS projects must restore with one config, otherwise NU1100
+dotnet build ./EdFi.Ods.Extensions.EdFiX -p:WarningsNotAsErrors=NU1902%3BNU1903 -p:RestoreConfigFile="$PWD/NuGet.Config"     # or add -p:EdFiOdsPath=/abs/path/to/Ed-Fi-ODS
 ```
 
 The script runs CodeGen as:
