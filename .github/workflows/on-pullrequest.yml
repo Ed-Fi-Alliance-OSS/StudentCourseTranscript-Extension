@@ -86,4 +86,4 @@ jobs:
 
       - name: TEMP diagnostic
         if: failure()
-        run: find StudentCourseTranscript-Extension/package/MetaEdOutput -maxdepth 3 -not -name 'Interchange-*' -not -path '*/EdFi/*' | head -60
+        run: ls -la StudentCourseTranscript-Extension/.tools; find StudentCourseTranscript-Extension/EdFi.Ods.Extensions.EdFiX -maxdepth 6 -not -path '*/Artifacts/*' | head -40

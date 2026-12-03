@@ -10,7 +10,7 @@
     pass is resolved against the current directory.
 
 .PARAMETER MetaEdOutput
-    MetaEd output folder (contains EdFiX/). Default: package/MetaEdOutput
+    MetaEd output folder (contains ApiMetadata/, Database/, XSD/). Default: package/MetaEdOutput
     relative to the repo root. A relative value that you pass is resolved
     against the current directory.
 
@@ -32,7 +32,6 @@ $CodeGenPackage   = 'EdFi.Suite3.Ods.CodeGen'
 $CodeGenCommand   = 'EdFi.Ods.CodeGen'
 $StandardVersion  = '6.2.0'
 $ExtensionVersion = '1.0.0'
-$ExtensionName    = 'EdFiX'
 $ProjectName      = 'EdFi.Ods.Extensions.EdFiX'
 # Interim decision (SPEC Decisions "NuGet audit (NU1903)", revisit in T8).
 $BuildWarningFlag = '-p:WarningsNotAsErrors=NU1903'
@@ -78,7 +77,9 @@ if ((Split-Path $EdFiOdsPath -Leaf) -cne 'Ed-Fi-ODS') {
     throw "EdFiOdsPath '$EdFiOdsPath' must be a folder named 'Ed-Fi-ODS'; CodeGen walks up from it looking for that name."
 }
 
-$MetaEdExt = Join-Path $MetaEdOutput $ExtensionName
+# MetaEd (verified in CI) writes the extension project's output directly under
+# MetaEdOutput/; the core project's output is in MetaEdOutput/EdFi/.
+$MetaEdExt = $MetaEdOutput
 $Sources = [ordered]@{
     Metadata = Join-Path $MetaEdExt 'ApiMetadata'
     MsSql    = Join-Path $MetaEdExt 'Database/SQLServer/ODS'
