@@ -78,12 +78,12 @@ T4–T6. Everything else is sequential.
 
 - [x] T4: Upload `MetaEdOutput` as an artifact in `metaed-build`
 - [x] T5: Add the `ods-codegen-build` job
-- [ ] T6: Run negative tests in CI
+- [x] T6: Run negative tests in CI
 
 ### Checkpoint B: CI proof
 
-- [ ] PR #5 checks green, artifact downloadable
-- [ ] Negative-test run links recorded in the PR description
+- [x] PR #5 checks green, artifact downloadable
+- [x] Negative-test run links recorded in the PR description
 
 ### Phase 3: Docs
 

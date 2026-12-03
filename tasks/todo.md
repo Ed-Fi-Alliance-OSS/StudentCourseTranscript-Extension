@@ -163,7 +163,7 @@ warning to the marker file, and confirm the build fails. Record the run links.
 
 - [x] Both runs fail at the expected step
 - [x] Both commits are reverted; the branch is green again
-- [ ] Run links are in the PR #5 description
+- [x] Run links are in the PR #5 description
 
 **Verification:**
 
@@ -177,8 +177,8 @@ warning to the marker file, and confirm the build fails. Record the run links.
 
 ## Checkpoint B: CI proof
 
-- [ ] PR #5 checks green; `MetaEdOutput` artifact downloadable
-- [ ] Negative-test links recorded
+- [x] PR #5 checks green; `MetaEdOutput` artifact downloadable
+- [x] Negative-test links recorded
 
 ## Phase 3: Docs
 
