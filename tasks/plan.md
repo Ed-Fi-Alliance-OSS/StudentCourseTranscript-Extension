@@ -31,6 +31,8 @@ PR #4 (DATASTD-2736: metaed-config.json, .gitattributes) ── merged or rebase
     T6  negative tests in CI (throwaway commits, no files kept)
     │
     T7  README.md + AGENTS.md
+    │
+    T8  revisit interim NU1903 decision (before Checkpoint C)
 ```
 
 T7 depends only on T3's script interface and could run in parallel with
@@ -86,6 +88,7 @@ T4–T6. Everything else is sequential.
 ### Phase 3: Docs
 
 - [ ] T7: Update README.md and AGENTS.md
+- [ ] T8: Revisit the interim NU1903 (`WarningsNotAsErrors`) decision before merge
 
 ### Checkpoint C: complete
 
@@ -100,6 +103,7 @@ T4–T6. Everything else is sequential.
 | MetaEd output at tech version 7.3 differs from the 8.1 folder layout the spec assumes | Med | T1 checks the folder layout before T3 hard-codes the copy map. Update the spec if it differs. |
 | CodeGen 7.3.20183 is a different build from the `v7.3.2` source (the ODS-Implementation pin is 7.3.20400) | Med | Positive run in T3 proves they are compatible. If it fails, ask about switching the pin (spec "Ask first"). |
 | The CodeGen tool targets an older .NET runtime than 10 | Med | If the tool won't start, also install that runtime in CI (`setup-dotnet` with two versions) and document it, or set `DOTNET_ROLL_FORWARD=Major`. Decide in T3. |
+| Ed-Fi-ODS `v7.3.2` dependencies fail NuGet audit (NU1903) under their own `TreatWarningsAsErrors` | High | Interim: `-p:WarningsNotAsErrors=NU1903` on restore/build (approved). T8 revisits before merge. |
 | `TreatWarningsAsErrors` trips on generated code | Med | Fix in generator inputs if possible. Suppressing a warning needs approval (spec "Ask first"). |
 | Restoring Ed-Fi-ODS project references is slow in CI | Low | NuGet cache keyed on `Directory.Packages.props` + ODS SHA; sparse checkout. |
 | This sandbox may lack `pwsh` / .NET 10 for local verification in T3 | Low | Install them via apt / dotnet-install if the network allows. Otherwise go to CI earlier and say so. |
