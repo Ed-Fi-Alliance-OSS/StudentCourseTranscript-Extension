@@ -60,7 +60,7 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 ### Triggers and structure
 
 - **FR-1.** The check runs on every pull request into `DS-*` branches (this
-  repository has no `main` branch) and on manual dispatch.
+  repository's base branches are `DS-*`) and on manual dispatch.
 - **FR-2.** The check has two dependent stages. The MetaEd build runs first.
   The CodeGen and compile stage runs only if the MetaEd build succeeds, and
   consumes the MetaEd output of that same run.
@@ -79,10 +79,12 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
   warnings-as-errors themselves, so their warnings fail the build too. This
   is why the exemption in FR-8 has to be global.
 - **FR-8.** (Interim, see section 9.) The build is run with the global
-  property `-p:WarningsNotAsErrors=NU1902;NU1903`. Those two NuGet audit
+  property `-p:WarningsNotAsErrors=NU1902;NU1903` (the script escapes the
+  semicolon as `%3B`). Those two NuGet audit
   codes are therefore not errors for any project in the build graph,
-  whichever package raises them. Today they come from MessagePack 3.1.4 and
-  Microsoft.OpenApi.Readers 1.6.28 through the Ed-Fi-ODS v7.3.2 projects.
+  whichever package raises them. Today they come from MessagePack 3.1.4,
+  Microsoft.OpenApi.Readers 1.6.28 and System.Security.Cryptography.Pkcs
+  9.0.4 through the Ed-Fi-ODS v7.3.2 projects.
   NU1902 first appeared in the extension project's own restore of those
   transitive packages. No other warning code is exempt.
 
@@ -103,7 +105,8 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 - **FR-11.** One script, `eng/Invoke-ExtensionBuild.ps1`, performs all
   CodeGen and compile steps. CI runs the same script that developers run.
   CI-only logic is limited to checkout, artifact transfer, SDK setup and
-  caching.
+  caching. Local runs use the developer's own .NET SDK, which must be
+  version 10 or later because the project targets `net10.0`.
 - **FR-12.** The script defaults to a layout where an `Ed-Fi-ODS` checkout is
   a sibling folder of this repository and the MetaEd output is
   `package/MetaEdOutput`. Both can be overridden with parameters, and the
@@ -120,8 +123,8 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 
 ### Fail-fast inputs
 
-- **FR-16.** Before changing anything, the script checks its inputs: the
-  Ed-Fi-ODS checkout, the MetaEd output, each MetaEd output folder it copies
+- **FR-16.** Before changing anything, the script checks its inputs: that
+  the Ed-Fi-ODS folder exists (its contents are not checked), the MetaEd output, each MetaEd output folder it copies
   (present and non-empty), and that exactly one API model file is present.
   Each failure stops the script with a non-zero exit code and a message that
   names the problem, and the remedy where one exists. The Ed-Fi-ODS folder
@@ -146,8 +149,8 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 
 | ID | Area | Requirement |
 | --- | --- | --- |
-| NFR-1 | Determinism | Pinned: the Ed-Fi-ODS commit, the CodeGen version, the MetaEd plugin tech version (7.3), the npm lockfile, the SHA-pinned actions and the .NET 10 SDK major version. May float: the runner image, the SDK feature band and patch, and NuGet packages resolved within Ed-Fi-ODS's central package versions. |
-| NFR-2 | Security | Actions added by this check are pinned by SHA to versions on the Ed-Fi action allowlist. Permissions are `read-all`. No secrets are used. Only public sources are used: nuget.org, the Ed-Fi Azure Artifacts feed and the public Ed-Fi-ODS repository. |
+| NFR-1 | Determinism | Pinned: the Ed-Fi-ODS commit, the CodeGen version, the MetaEd plugin tech version (7.3), the npm lockfile, the SHA-pinned actions and the .NET 10 SDK major version (in CI only; local runs use the developer's SDK, version 10 or later). May float: the runner image, the SDK feature band and patch, and NuGet packages resolved within Ed-Fi-ODS's central package versions. |
+| NFR-2 | Security | Actions added by this check are pinned by SHA to versions on the Ed-Fi action allowlist. Permissions are `read-all`. No secrets are used. Only public sources are used, for example nuget.org, the npm registry, GitHub Actions, the Ed-Fi Azure Artifacts feed and the public Ed-Fi-ODS repository. |
 | NFR-3 | Performance | NuGet packages are cached between runs, and only the part of Ed-Fi-ODS that the build needs is checked out. |
 | NFR-4 | Maintainability | Build logic lives in one script. Failure messages are specific enough to act on without reading the script. |
 | NFR-5 | Portability | The script is intended to run on Windows, macOS and Linux with PowerShell 7. Only Linux (CI) has been verified. |
@@ -162,15 +165,15 @@ Runs are in
 | --- | --- | --- | --- |
 | AC-1 | The check is green on the current model. | FR-1, FR-2, FR-4, FR-6 | [Run 47032236606](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47032236606): final build 0 errors, only NU1902/NU1903 warnings. |
 | AC-2 | A broken model reference fails the MetaEd stage. | FR-3 | Negative test, run 47031659076 failed in `metaed-build`. |
-| AC-3 | A compiler warning fails the build. | FR-7 | Negative test, run 47031797238 failed on warning CS0219. |
-| AC-4 | CodeGen and build failures exit non-zero. | FR-4, FR-6, FR-17 | Runs 47021440807 and 47024171829 failed with a non-zero exit during CodeGen and build development. |
+| AC-3 | A compiler warning fails the build. | FR-6, FR-7 | Negative test, run 47031797238 failed on warning CS0219. |
+| AC-4 | CodeGen and build failures exit non-zero. | FR-4, FR-17 | Run 47021440807: CodeGen exited 1 ("Unable to find version 6.2.0 model definitions"), which covers FR-4. Run 47024171829: `dotnet build` failed with a restore error (NU1100). FR-6 is covered only by AC-3 (CS0219 treated as an error). There is no dedicated compiler-error negative test. |
 | AC-5 | Zero generated output fails the check. | FR-5 | Exercised locally with a fake CodeGen that exits 0 and writes nothing. The green run logs "CodeGen produced 9 .cs and 2 .generated.hbm.xml files". |
 | AC-6 | MetaEd output is downloadable for 7 days. | FR-9 | The `MetaEdOutput` artifact is present on the green run. Retention is set in the workflow. |
 | AC-7 | Bad inputs fail fast with a clear message. | FR-16 | Run locally with pwsh, each exiting 1 with a clear message: missing Ed-Fi-ODS (`-EdFiOdsPath /nonexistent`), wrongly named Ed-Fi-ODS folder (including lowercase `ed-fi-ods`), missing MetaEd output, zero and two `ApiModel-*.json` files, and an empty source folder. In CI, a missing MetaEd output layout failed at the script's validation step, [run 47020795282](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47020795282). |
-| AC-8 | `namespaceName` is set and CodeGen succeeds. | FR-10 | Green run 47032236606. The failure without it is recorded in repository history (commits 706b31d and a56ba03). |
+| AC-8 | `namespaceName` is set and CodeGen succeeds. | FR-10 | Green run 47032236606. The failure without it is recorded in repository history (commit a56ba03). |
 | AC-9 | Pins, action SHAs, `read-all` and no secrets. | FR-18 to FR-21, NFR-1, NFR-2 | Review of `.github/workflows/on-pullrequest.yml` and the script. |
 | AC-10 | NuGet cache is used. | NFR-3 | Run 47028984239 and later runs logged a NuGet cache hit. |
-| AC-11 | Local run matches CI and leaves a clean tree. | FR-11, FR-12, FR-14 | **Not yet verified.** See section 9. |
+| AC-11 | Local run follows the same steps as CI (SDK may differ) and leaves a clean tree. | FR-11, FR-12, FR-14 | **Not yet verified.** See section 9. |
 | AC-12 | Re-running the script is idempotent. | FR-15 | **Not yet verified.** See section 9. |
 | AC-13 | Runs on Windows and macOS. | NFR-5 | **Not verified.** Only Linux (CI) has run it. |
 | AC-14 | `README.md` and `AGENTS.md` document the check. | FR-13 | **Open.** `AGENTS.md` has a note about the 6.1 build target. `README.md` does not yet describe the new check. |
@@ -182,7 +185,7 @@ NFR-4 is verified by review only.
 
 | Dependency | Version or detail | Notes |
 | --- | --- | --- |
-| Ed-Fi-ODS | tag v7.3.2 (commit `e489317ea77f245aff99d57374165c238848f9a0`) | Public repository. Provides core model definitions for Data Standard 4.0.0, 5.2.0 and 6.1.0 only. |
+| Ed-Fi-ODS | tag v7.3.2 (commit `e489317ea77f245aff99d57374165c238848f9a0`) | Public repository. Provides core model definitions for Data Standard 4.0.0, 5.2.0 and 6.1.0 only (verified at tag v7.3.2). |
 | CodeGen | `EdFi.Suite3.Ods.CodeGen` 7.3.20183 | .NET tool from the Ed-Fi Azure Artifacts feed. |
 | Package feeds | nuget.org and the Ed-Fi Azure Artifacts feed | Public, no credentials. |
 | .NET SDK | 10 | The extension project targets `net10.0`. |
@@ -200,7 +203,9 @@ configuration) are in [ADR 0001](../adr/0001-ci-ods-codegen-check.md).
 
 The extension targets Data Standard 6.2. Ed-Fi-ODS v7.3.2 ships no 6.2.0
 core model, so CodeGen cannot run against 6.2.0. As an interim measure the
-MetaEd build, `package.json` and the C# project use the published 6.1 model.
+MetaEd build (`metaed-config.json`), `package.json`, the C# project's
+`StandardVersion` default and `$StandardVersion` in
+`eng/Invoke-ExtensionBuild.ps1` use the published 6.1 model.
 The product owner has stated the extension has no hard requirement for 6.2,
 so documentation continues to say 6.2. Revisit when an ODS/API release ships
 6.2.0.
@@ -218,6 +223,11 @@ at all. It does not exempt any other warning.
 Fail-fast input checks have been run locally (AC-7). Still pending: a full
 local end-to-end run by a developer, and the idempotent re-run (AC-11,
 AC-12).
+
+### Documentation and portability pending
+
+`README.md` and `AGENTS.md` do not yet describe the check (AC-14). Windows
+and macOS are unverified (AC-13).
 
 ## 10. Future work
 
