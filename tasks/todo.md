@@ -14,12 +14,12 @@ PR #4 (DATASTD-2736) merges, or after rebasing onto it.
 **Acceptance criteria:**
 
 - [x] `metaed-config.json` has `"defaultPluginTechVersion": "7.3"` and no other changes
-- [ ] `package/MetaEdOutput/EdFiX/` has `ApiMetadata/ApiModel-*.json`, `Database/SQLServer/ODS`, `Database/PostgreSQL/ODS`, `XSD` (if not, update the spec's copy map)
+- [x] `package/MetaEdOutput/EdFiX/` has `ApiMetadata/ApiModel-*.json`, `Database/SQLServer/ODS`, `Database/PostgreSQL/ODS`, `XSD` (if not, update the spec's copy map)
 
 **Verification:**
 
 - [x] `npm start 2>&1 | grep '"level":"error"'` prints nothing
-- [ ] Manual check: list `package/MetaEdOutput/EdFiX/` and compare with the spec's copy map
+- [x] Manual check: list `package/MetaEdOutput/EdFiX/` and compare with the spec's copy map
 
 **Dependencies:** PR #4
 

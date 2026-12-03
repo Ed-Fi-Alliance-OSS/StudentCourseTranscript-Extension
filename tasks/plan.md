@@ -64,7 +64,7 @@ T4–T6. Everything else is sequential.
 
 ### Phase 1: Local end-to-end (highest risk first)
 
-- [ ] T1: Set MetaEd plugin tech version to 7.3
+- [x] T1: Set MetaEd plugin tech version to 7.3
 - [ ] T2: Add the `EdFi.Ods.Extensions.EdFiX` project and package config
 - [ ] T3: Add `eng/Invoke-ExtensionBuild.ps1`
 
