@@ -220,9 +220,14 @@ Write-Host "CodeGen produced $($generatedCs.Count) .cs and $($generatedHbm.Count
 # ---- Step 4: build ---------------------------------------------------------
 Write-Step "Step 4/4: Build $ProjectName"
 
+# RestoreConfigFile makes every project in the graph (this one and the
+# Ed-Fi-ODS ones, which have their own NuGet.Config) restore with the same
+# sources and source mapping; mixed settings caused NU1100 for this project.
+Write-Host "dotnet SDK: $(& dotnet --version)"
 Invoke-Native "Build of $ProjectName" 'dotnet' @(
     'build', $ProjectDir,
     $BuildWarningFlag,
+    "-p:RestoreConfigFile=$NuGetConfig",
     "-p:EdFiOdsPath=$EdFiOdsPath")
 
 Write-Host ''
