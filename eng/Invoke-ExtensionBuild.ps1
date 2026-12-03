@@ -132,7 +132,7 @@ foreach ($key in $Targets.Keys) {
     }
 }
 
-# 'ApiModel-EXTENSION.json' is a literal name that Ed-Fi-ODS v7.3.2 requires
+# 'ApiModel-EXTENSION.json' is a literal name that Ed-Fi-ODS v7.3.x requires
 # (CodeGen and the runtime look for it); it is not a placeholder.
 Rename-Item -LiteralPath (Join-Path $Targets.Metadata $apiModels[0].Name) -NewName 'ApiModel-EXTENSION.json'
 Write-Host "Copied artifacts to $ArtifactsDir"

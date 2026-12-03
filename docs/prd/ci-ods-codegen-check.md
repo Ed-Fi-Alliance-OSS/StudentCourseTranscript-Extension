@@ -87,7 +87,8 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
   codes are therefore not errors for any project in the build graph,
   whichever package raises them. Today they come from MessagePack 3.1.4,
   Microsoft.OpenApi.Readers 1.6.28 and System.Security.Cryptography.Pkcs
-  9.0.4 through the Ed-Fi-ODS v7.3.2 projects (v7.3.2-patch1 raises these versions; unverified in CI).
+  9.0.4 through the Ed-Fi-ODS v7.3.2 projects. At v7.3.2-patch1 these
+  packages are updated, and run 47223125142 shows no NU1902/NU1903 warnings.
   NU1902 first appeared in the extension project's own restore of those
   transitive packages. No other warning code is exempt.
 
@@ -205,12 +206,12 @@ configuration) are in [ADR 0001](../adr/0001-ci-ods-codegen-check.md).
 
 ### Data Standard 6.1 build target versus 6.2 goal
 
-The extension targets Data Standard 6.2. Ed-Fi-ODS v7.3.2 and v7.3.2-patch1 ship no 6.2.0
-core model, so CodeGen cannot run against 6.2.0. As an interim measure the
-MetaEd build (`metaed-config.json`), `package.json`, `package-lock.json`,
-the C# project's
-`StandardVersion` default and `$StandardVersion` in
-`eng/Invoke-ExtensionBuild.ps1` use the published 6.1 model.
+The extension targets Data Standard 6.2. Ed-Fi-ODS v7.3.2 and v7.3.2-patch1
+ship no 6.2.0 core model, so CodeGen cannot run against 6.2.0. As an interim
+measure the MetaEd build (`metaed-config.json`), `package.json`,
+`package-lock.json`, the C# project's `StandardVersion` default and
+`$StandardVersion` in `eng/Invoke-ExtensionBuild.ps1` use the published 6.1
+model.
 The product owner has stated the extension has no hard requirement for 6.2,
 so documentation continues to say 6.2. Revisit when an ODS/API release ships
 6.2.0.
@@ -221,7 +222,9 @@ To be decided before this PR merges (DATASTD-2737). The current exemption is
 global (FR-8): it applies to every project in the build graph and to any
 package that raises those codes, not only the two packages named today.
 Narrowing its scope is part of the open decision, as is whether to keep it
-at all. It does not exempt any other warning.
+at all. It does not exempt any other warning. Since the pin moved to
+v7.3.2-patch1, run 47223125142 built with no NU1902/NU1903 warnings, so the
+exemption currently suppresses nothing.
 
 ### Local end-to-end verification pending
 

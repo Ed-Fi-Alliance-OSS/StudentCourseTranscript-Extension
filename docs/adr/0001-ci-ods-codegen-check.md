@@ -56,10 +56,10 @@ tool `EdFi.Suite3.Ods.CodeGen` pinned to `7.3.20183` from the Ed-Fi Azure
 Artifacts feed. The CodeGen version is defined once, in the build script.
 
 *Update 2026-12-03.* The pin moved from tag `v7.3.2` (commit
-`e489317ea77f245aff99d57374165c238848f9a0`) to `v7.3.2-patch1` at the user's
-request. The patch tag reportedly fixes the NU1902/NU1903 audit warnings; that
-is not yet confirmed in CI. The NU1902/NU1903 exemption in Decision 9 is
-unchanged, and whether to remove it is a separate pending decision.
+`e489317ea77f245aff99d57374165c238848f9a0`) to `v7.3.2-patch1` (commit
+`b490b0a260bd671b4dfde943efa22764c45aa579`) at the product owner's request,
+because the patch updates the dependencies behind the NU1902/NU1903 warnings.
+See Decision 9.
 
 **Rationale.** MetaEd output, CodeGen, the Ed-Fi-ODS project references and the
 runtime naming conventions have to agree with one ODS/API line. Pinning the
@@ -255,11 +255,20 @@ NU1902 first failed restore (CI showed the `MessagePack` moderate advisories
 failing it). The Ed-Fi-ODS project files at `v7.3.2` also set
 `TreatWarningsAsErrors`, so their audit warnings would fail the build too.
 This is inferred from the project files, not observed: NU1903 was already
-exempt whenever those projects were built in CI. We cannot fix those dependencies in a
-pinned upstream checkout. The product owner approved the exemption as an
-interim.
+exempt whenever those projects were built in CI. We could not fix those
+dependencies in a pinned upstream checkout. The product owner approved the
+exemption as an interim.
 
 **Status: Provisional, to be decided before merge.**
+
+*Update 2026-12-03.* Ed-Fi-ODS `v7.3.2-patch1` raises `MessagePack` to 3.1.9,
+`Microsoft.OpenApi` to 2.7.5 and `Microsoft.OpenApi.Readers` to 1.6.30, and
+pins `System.Security.Cryptography.Pkcs` to 9.0.21 (a central version plus a
+new root `Directory.Build.targets`). With the pin moved to that tag, [run 47223125142](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47223125142)
+(commit 03e6e14) built with 0 warnings and 0 errors: no NU1902/NU1903 warnings
+remain. The exemption is still in place, so it no longer suppresses anything.
+Removing it is the pending decision. The package list above was observed at
+`v7.3.2` only.
 
 **Alternatives considered.**
 
@@ -271,8 +280,9 @@ interim.
   entirely, including in our own dependencies.
 - Override the vulnerable package versions: needs central-version overrides
   that diverge from the pinned ODS and may break it.
-- Move the Ed-Fi-ODS pin to a release with fixed dependencies: conflicts with
-  Decisions 1 and 2.
+- Move the Ed-Fi-ODS pin to a release with fixed dependencies: at first no
+  such 7.3 release existed. This was later done with `v7.3.2-patch1`; see the
+  update below.
 
 **Consequences.** Until decided, moderate- and high-severity (NU1902/NU1903)
 audit warnings do not fail the build, but they are visible. Because the
