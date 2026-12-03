@@ -188,6 +188,9 @@ warning to the marker file, and confirm the build fails. Record the run links.
 `v7.3.2`), prerequisites (Node 24, .NET 10 SDK, PowerShell 7), the local
 command sequence, and what the PR checks verify. In AGENTS.md, add the new
 build command and a note that `Versions/` is generated.
+Docs keep saying Data Standard 6.2 (the goal); the temporary 6.1 build target
+is explained once, in the AGENTS.md note added at the top (product-owner
+decision). Do not rewrite docs to say 6.1.
 
 **Acceptance criteria:**
 
