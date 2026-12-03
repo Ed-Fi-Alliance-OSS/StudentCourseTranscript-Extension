@@ -83,3 +83,12 @@ jobs:
         shell: pwsh
         working-directory: StudentCourseTranscript-Extension
         run: ./eng/Invoke-ExtensionBuild.ps1
+
+      - name: TEMP diagnostic
+        if: failure()
+        run: |
+          cd StudentCourseTranscript-Extension/EdFi.Ods.Extensions.EdFiX
+          dotnet nuget config paths
+          dotnet nuget list source
+          find .. ../../Ed-Fi-ODS -maxdepth 2 -iname 'nuget.config'
+          cat ~/.nuget/NuGet/NuGet.Config
