@@ -246,8 +246,10 @@ advisories still appear in the log as warnings.
 `System.Security.Cryptography.Pkcs` 9.0.4, reached through the Ed-Fi-ODS
 `v7.3.2` projects. The extension csproj's own `TreatWarningsAsErrors` is why
 NU1902 first failed restore (CI showed the `MessagePack` moderate advisories
-failing it). The Ed-Fi-ODS projects set `TreatWarningsAsErrors` too, so their
-audit warnings fail the build as well. We cannot fix those dependencies in a
+failing it). The Ed-Fi-ODS project files at `v7.3.2` also set
+`TreatWarningsAsErrors`, so their audit warnings would fail the build too.
+This is inferred from the project files, not observed: NU1903 was already
+exempt whenever those projects were built in CI. We cannot fix those dependencies in a
 pinned upstream checkout. The product owner approved the exemption as an
 interim.
 
@@ -283,10 +285,12 @@ passes `-p:RestoreConfigFile=<repo>/NuGet.Config` to the build and
 **Rationale.** The extension and the Ed-Fi-ODS project references (which have
 their own `NuGet.Config`) must restore with one set of sources and source
 mapping. Without `RestoreConfigFile`, every package failed with NU1100. CI
-history shows `RestoreConfigFile` alone fixed restore: run 47028118958
-(commit ae986a0, with a repo `global.json` pinning SDK 10) still failed
-NU1100, while run 47029543161 (commit bca333b, no `global.json`, SDK 11.0.100)
-was green once `RestoreConfigFile` was in.
+history shows `RestoreConfigFile` alone fixed restore. Run 47028118958
+(commit ae986a0, repo `global.json` pinning SDK 10, no `RestoreConfigFile`;
+the SDK used was not logged) still failed NU1100. Run 47028580556 (commit
+7f85af5, the pin plus `RestoreConfigFile`) was green. Run 47029543161
+(commit bca333b, no `global.json`, SDK 11.0.100) was also green, so the pin
+was not needed for restore.
 
 **Alternatives considered.** Renaming the source keys to match Ed-Fi-ODS and
 adding a repo `global.json` were both tried and found unnecessary for restore

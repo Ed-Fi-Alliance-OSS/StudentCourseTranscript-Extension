@@ -4,9 +4,11 @@ This repo is a MetaEd extension (namespace `EdFiX`) to Ed-Fi Data Standard 6.2
 that adds a `StudentCourseTranscript` entity.
 
 > **Temporary 6.1 build target:** the extension targets Data Standard 6.2, but
-> `metaed-config.json`, `package.json` and the C# project build against the
+> `metaed-config.json`, `package.json`, `package-lock.json`, the C# project and
+> `$StandardVersion` in `eng/Invoke-ExtensionBuild.ps1` build against the
 > published 6.1 model, because ODS/API 7.3 (`Ed-Fi-ODS` `v7.3.2`) has no 6.2.0
-> core model for CodeGen. Keep them at 6.1 and keep the docs saying 6.2 until an
+> core model for CodeGen (see `docs/adr/0001-ci-ods-codegen-check.md`,
+> Decision 2). Keep them at 6.1 and keep the docs saying 6.2 until an
 > ODS/API release ships 6.2.0.
 
 ## Layout

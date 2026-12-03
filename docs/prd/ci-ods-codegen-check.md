@@ -76,8 +76,9 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 - **FR-6.** A compiler error fails the check.
 - **FR-7.** Any build warning in the extension project, including NuGet
   restore warnings, fails the build, except the interim exemption in FR-8.
-  As observed, the Ed-Fi-ODS projects that the extension references set
-  warnings-as-errors themselves, so their warnings fail the build too. This
+  The Ed-Fi-ODS projects that the extension references also set
+  warnings-as-errors, so their warnings would fail the build too (inferred
+  from their project files at v7.3.2, not observed in CI). This
   is why the current exemption in FR-8 is global; whether it can be
   narrowed is open (see section 9).
 - **FR-8.** (Interim, see section 9.) The build is run with the global
