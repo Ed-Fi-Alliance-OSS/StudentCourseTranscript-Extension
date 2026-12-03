@@ -83,7 +83,3 @@ jobs:
         shell: pwsh
         working-directory: StudentCourseTranscript-Extension
         run: ./eng/Invoke-ExtensionBuild.ps1
-
-      - name: TEMP diagnostic
-        if: failure()
-        run: ls -la StudentCourseTranscript-Extension/.tools; find StudentCourseTranscript-Extension/EdFi.Ods.Extensions.EdFiX -maxdepth 6 -not -path '*/Artifacts/*' | head -40
