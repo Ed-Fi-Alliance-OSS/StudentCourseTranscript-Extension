@@ -83,10 +83,3 @@ jobs:
         shell: pwsh
         working-directory: StudentCourseTranscript-Extension
         run: ./eng/Invoke-ExtensionBuild.ps1
-
-      - name: TEMP diagnostic
-        if: failure()
-        run: |
-          ls StudentCourseTranscript-Extension/package/MetaEdOutput
-          python3 -c "import json,glob;f=glob.glob('StudentCourseTranscript-Extension/package/MetaEdOutput/EdFiX/ApiMetadata/ApiModel-*.json')[0];d=json.load(open(f));print(f,list(d.keys()));print(d.get('schemaDefinition'));print([ (s.get('schemaName'),s.get('schema')) for s in d.get('projectSchemas',[])][:3])"
-          grep -rn "namespace\|Namespace" StudentCourseTranscript-Extension/package/Domain/*.metaed | head -3
