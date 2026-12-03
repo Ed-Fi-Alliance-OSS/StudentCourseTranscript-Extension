@@ -43,11 +43,11 @@ feed). Ignore `Versions/`, `bin/`, `obj/` and `.tools/`. Drop the template's
 
 - [x] Folder and project are named `EdFi.Ods.Extensions.EdFiX`; the marker is `Marker_EdFi_Ods_Extensions_EdFiX`
 - [x] `EdFiOdsPath` defaults to a sibling `../Ed-Fi-ODS` and can be overridden with `-p:EdFiOdsPath=...`
-- [ ] `dotnet restore -p:WarningsNotAsErrors=NU1903` succeeds with a sibling `Ed-Fi-ODS` at `v7.3.2` (NU1903 decision: see SPEC Decisions and T8)
+- [ ] `dotnet restore -p:WarningsNotAsErrors=NU1902%3BNU1903` succeeds with a sibling `Ed-Fi-ODS` at `v7.3.2` (NU1902/NU1903 decision: see SPEC Decisions and T8)
 
 **Verification:**
 
-- [ ] `dotnet restore ./EdFi.Ods.Extensions.EdFiX -p:WarningsNotAsErrors=NU1903` exits 0
+- [ ] `dotnet restore ./EdFi.Ods.Extensions.EdFiX -p:WarningsNotAsErrors=NU1902%3BNU1903` exits 0
 - [x] Manual check: `git status` shows no `bin/`, `obj/` or `Versions/`
 
 **Dependencies:** None (can start in parallel with T1)
@@ -73,13 +73,13 @@ copy map, renaming the single `ApiModel-*.json` to `ApiModel-EXTENSION.json`;
 from the Ed-Fi feed (skip if already installed at that version); (3) run
 CodeGen with `-r <EdFiOdsPath> -e SQLServer --standardVersion 6.1.0
 --extensionVersion 1.0.0 --extensionPaths <project>`; (4) `dotnet build` the
-project with `-p:WarningsNotAsErrors=NU1903` (interim, see SPEC Decisions and
+project with `-p:WarningsNotAsErrors=NU1902%3BNU1903` (interim, see SPEC Decisions and
 T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPreference='Stop'`, and a
 `$LASTEXITCODE` check after every native call.
 
 **Acceptance criteria:**
 
-- [ ] With `npm start` output and a sibling `Ed-Fi-ODS` at `v7.3.2`, the script exits 0 and the build has no warnings other than the accepted NU1903 audit warnings (see T8)
+- [ ] With `npm start` output and a sibling `Ed-Fi-ODS` at `v7.3.2`, the script exits 0 and the build has no warnings other than the accepted NU1902/NU1903 audit warnings (see T8)
 - [ ] The script exits non-zero with a clear message if: `Ed-Fi-ODS` is missing, MetaEd output is missing, there isn't exactly one `ApiModel-*.json`, CodeGen fails, or the build fails
 - [ ] Re-running is idempotent, and `git status` stays clean
 
@@ -205,13 +205,13 @@ build command and a note that `Versions/` is generated.
 
 **Estimated scope:** S
 
-### Task 8: Revisit the NU1903 audit decision
+### Task 8: Revisit the NU1902/NU1903 audit decision
 
 **Description:** T2 found that restoring the Ed-Fi-ODS `v7.3.2` project
 references fails with NU1903 (known high-severity advisories in `MessagePack`
 3.1.4 via `EdFi.Ods.Common` and `Microsoft.OpenApi.Readers` 1.6.28 via
 `EdFi.Ods.Api`), because those projects set `TreatWarningsAsErrors`. As an
-interim choice, the build passes `-p:WarningsNotAsErrors=NU1903`. Before
+interim choice, the build passes `-p:WarningsNotAsErrors=NU1902%3BNU1903`. Before
 merging, decide whether to keep it, or switch to one of the alternatives:
 `-p:NuGetAudit=false`; overriding the two package versions in
 `Directory.Packages.props`; or moving the `Ed-Fi-ODS` pin to a release with
@@ -226,7 +226,7 @@ patched versions (spec "Ask first").
 **Verification:**
 
 - [ ] `ods-codegen-build` is green on PR #5 with the final choice
-- [ ] Manual check: `grep -rn NU1903` shows only the approved usage
+- [ ] Manual check: `grep -rn NU190` shows only the approved usage
 
 **Dependencies:** T3, T5. Must be done before Checkpoint C.
 
@@ -238,6 +238,6 @@ possibly `Directory.Packages.props`, `README.md`
 ## Checkpoint C: complete
 
 - [ ] All 9 spec success criteria met
-- [ ] T8 NU1903 decision final
+- [ ] T8 NU1902/NU1903 decision final
 - [ ] `/review-model-pr` run
 - [ ] PR #5 marked ready for review

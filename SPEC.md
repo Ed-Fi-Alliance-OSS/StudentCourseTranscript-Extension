@@ -36,7 +36,7 @@ Users:
 | `metaed-config.json` | The tech version change is a task in this work, not part of the separate open PR. |
 | PR trigger | Unchanged: PRs into `DS-*` branches (this repo has no `main` branch). |
 | MetaEd output | The `metaed-build` job uploads `package/MetaEdOutput` as a workflow artifact. Reviewers can download it, and the `ods-codegen-build` job uses it. |
-| NuGet audit (NU1903) | **Interim, to be revisited before merge (T8).** At `v7.3.2`, `EdFi.Ods.Common` (`MessagePack` 3.1.4) and `EdFi.Ods.Api` (`Microsoft.OpenApi.Readers` 1.6.28) have known high-severity advisories. Those projects set `TreatWarningsAsErrors`, so NuGet's NU1903 audit warning fails restore. Every `dotnet restore` / `dotnet build` passes `-p:WarningsNotAsErrors=NU1903`. The global property flows to the Ed-Fi-ODS project references, and the advisories stay visible as warnings in the log. No Ed-Fi-ODS project sets `WarningsNotAsErrors`, so nothing is overridden. |
+| NuGet audit (NU1902, NU1903) | **Interim, to be revisited before merge (T8).** NU1902 (moderate) was added after CI showed `MessagePack` 3.1.4 moderate advisories failing the extension project's restore under its `TreatWarningsAsErrors`. `%3B` is MSBuild's escape for `;` in a command-line property value. At `v7.3.2`, `EdFi.Ods.Common` (`MessagePack` 3.1.4) and `EdFi.Ods.Api` (`Microsoft.OpenApi.Readers` 1.6.28) have known high-severity advisories. Those projects set `TreatWarningsAsErrors`, so NuGet's NU1903 audit warning fails restore. Every `dotnet restore` / `dotnet build` passes `-p:WarningsNotAsErrors=NU1902%3BNU1903`. The global property flows to the Ed-Fi-ODS project references, and the advisories stay visible as warnings in the log. No Ed-Fi-ODS project sets `WarningsNotAsErrors`, so nothing is overridden. |
 
 ## Assumptions
 
@@ -88,7 +88,7 @@ pwsh ./eng/Invoke-ExtensionBuild.ps1
 pwsh ./eng/Invoke-ExtensionBuild.ps1 -EdFiOdsPath /path/to/Ed-Fi-ODS -MetaEdOutput ./package/MetaEdOutput
 
 # Compile only, after CodeGen has run
-dotnet build ./EdFi.Ods.Extensions.EdFiX -p:WarningsNotAsErrors=NU1903     # or add -p:EdFiOdsPath=/abs/path/to/Ed-Fi-ODS
+dotnet build ./EdFi.Ods.Extensions.EdFiX -p:WarningsNotAsErrors=NU1902%3BNU1903     # or add -p:EdFiOdsPath=/abs/path/to/Ed-Fi-ODS
 ```
 
 The script runs CodeGen as:
@@ -208,7 +208,7 @@ Record the negative-test run links in the PR description.
   - Adding any dependency or feed beyond the Ed-Fi Azure Artifacts feed and
     nuget.org.
   - Suppressing a compiler warning in the generated code.
-    (Approved exception, interim: `-p:WarningsNotAsErrors=NU1903` for the
+    (Approved exception, interim: `-p:WarningsNotAsErrors=NU1902%3BNU1903` for the
     Ed-Fi-ODS NuGet audit errors. See Decisions. Revisit before merge in T8.)
 - **Never:**
   - Add secrets or credentials to the workflow.
