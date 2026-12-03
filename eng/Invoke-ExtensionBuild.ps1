@@ -74,7 +74,7 @@ $MetaEdOutput = Resolve-InputPath $MetaEdOutput 'package/MetaEdOutput'
 if (-not (Test-Path -LiteralPath $EdFiOdsPath -PathType Container)) {
     throw "Ed-Fi-ODS checkout not found at '$EdFiOdsPath'. Clone Ed-Fi-ODS (tag v7.3.2) next to this repo or pass -EdFiOdsPath."
 }
-if ((Split-Path $EdFiOdsPath -Leaf) -ne 'Ed-Fi-ODS') {
+if ((Split-Path $EdFiOdsPath -Leaf) -cne 'Ed-Fi-ODS') {
     throw "EdFiOdsPath '$EdFiOdsPath' must be a folder named 'Ed-Fi-ODS'; CodeGen walks up from it looking for that name."
 }
 
@@ -91,6 +91,9 @@ if (-not (Test-Path -LiteralPath $MetaEdOutput -PathType Container)) {
 foreach ($entry in $Sources.GetEnumerator()) {
     if (-not (Test-Path -LiteralPath $entry.Value -PathType Container)) {
         throw "Expected MetaEd output folder '$($entry.Value)' is missing (needed for Artifacts/$($entry.Key))."
+    }
+    if (-not (Get-ChildItem -LiteralPath $entry.Value -Force -File -Recurse | Select-Object -First 1)) {
+        throw "MetaEd output folder '$($entry.Value)' contains no files (needed for Artifacts/$($entry.Key))."
     }
 }
 
@@ -123,7 +126,10 @@ $Targets = [ordered]@{
 }
 foreach ($key in $Targets.Keys) {
     New-Item -ItemType Directory -Path $Targets[$key] -Force | Out-Null
-    Copy-Item -Path (Join-Path $Sources[$key] '*') -Destination $Targets[$key] -Recurse -Force
+    # -LiteralPath so that [ ] in paths are not treated as wildcards.
+    foreach ($item in Get-ChildItem -LiteralPath $Sources[$key] -Force) {
+        Copy-Item -LiteralPath $item.FullName -Destination $Targets[$key] -Recurse -Force
+    }
 }
 
 # 'ApiModel-EXTENSION.json' is a literal name that Ed-Fi-ODS v7.3.2 requires
@@ -146,8 +152,12 @@ if ($installed) {
 else {
     if (Test-Path -LiteralPath $ToolPath) {
         # A different version may be present; remove it so install is clean.
-        & dotnet tool uninstall $CodeGenPackage --tool-path $ToolPath *> $null
-        $global:LASTEXITCODE = 0
+        $stale = & dotnet tool list --tool-path $ToolPath
+        if ($LASTEXITCODE -ne 0) { throw "'dotnet tool list' failed with exit code $LASTEXITCODE." }
+        if ($stale | Where-Object { $_ -match "^$([regex]::Escape($CodeGenPackage))\s" }) {
+            Invoke-Native "Uninstalling previous $CodeGenPackage" 'dotnet' @(
+                'tool', 'uninstall', $CodeGenPackage, '--tool-path', $ToolPath)
+        }
     }
     # --configfile pins the sources to the repo's NuGet.Config (nuget.org and
     # the Ed-Fi feed, with source mapping) regardless of the current directory.
@@ -166,7 +176,8 @@ $codeGenExe = @($CodeGenCommand, "$CodeGenCommand.exe") |
     Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
     Select-Object -First 1
 if (-not $codeGenExe) {
-    throw "CodeGen executable '$CodeGenCommand' not found in '$ToolPath' after install."
+    $actual = @(Get-ChildItem -LiteralPath $ToolPath -Force -ErrorAction SilentlyContinue | ForEach-Object Name) -join ', '
+    throw "CodeGen executable '$CodeGenCommand' not found in '$ToolPath' after install. Files present: $actual. Update `$CodeGenCommand in this script to the tool's real command name."
 }
 
 # CodeGen 7.3.20183 may target an older .NET runtime than the one on the
@@ -190,6 +201,21 @@ finally {
         $env:DOTNET_ROLL_FORWARD = $previousRollForward
     }
 }
+
+# CodeGen writes .cs and .generated.hbm.xml under Versions/<ext>/Standard/<std>
+# (outside Artifacts/). The csproj globs them, so an empty result would still
+# compile cleanly; assert that output exists instead.
+$GeneratedRoot = Join-Path $VersionsDir "$ExtensionVersion/Standard/$StandardVersion"
+$generatedCs = @(Get-ChildItem -LiteralPath $GeneratedRoot -Recurse -File -Filter '*.cs' |
+    Where-Object { $_.FullName -notlike (Join-Path $ArtifactsDir '*') })
+$generatedHbm = @(Get-ChildItem -LiteralPath $GeneratedRoot -Recurse -File -Filter '*.generated.hbm.xml')
+if ($generatedCs.Count -eq 0) {
+    throw "CodeGen exited 0 but produced no *.cs files under '$GeneratedRoot' (outside Artifacts/)."
+}
+if ($generatedHbm.Count -eq 0) {
+    throw "CodeGen exited 0 but produced no *.generated.hbm.xml files under '$GeneratedRoot'."
+}
+Write-Host "CodeGen produced $($generatedCs.Count) .cs and $($generatedHbm.Count) .generated.hbm.xml files."
 
 # ---- Step 4: build ---------------------------------------------------------
 Write-Step "Step 4/4: Build $ProjectName"
