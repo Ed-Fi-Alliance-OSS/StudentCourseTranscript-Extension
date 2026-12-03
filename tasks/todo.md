@@ -14,7 +14,7 @@ PR #4 (DATASTD-2736) merges, or after rebasing onto it.
 **Acceptance criteria:**
 
 - [x] `metaed-config.json` has `"defaultPluginTechVersion": "7.3"` and no other changes
-- [x] `package/MetaEdOutput/` (extension output at the root, not under `EdFiX/`; see SPEC copy map) has `ApiMetadata/ApiModel-*.json`, `Database/SQLServer/ODS`, `Database/PostgreSQL/ODS`, `XSD` (if not, update the spec's copy map)
+- [x] `package/MetaEdOutput/EdFiX/` (requires `namespaceName: "EdFiX"` in `metaed-config.json`) has `ApiMetadata/ApiModel-*.json`, `Database/SQLServer/ODS`, `Database/PostgreSQL/ODS`, `XSD` (if not, update the spec's copy map)
 
 **Verification:**
 
