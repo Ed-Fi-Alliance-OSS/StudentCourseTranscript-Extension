@@ -143,7 +143,7 @@ run `pwsh ./eng/Invoke-ExtensionBuild.ps1`. All actions pinned by SHA; keep
 **Verification:**
 
 - [x] PR #5 checks: `ods-codegen-build` passes
-- [ ] Manual check: the second run hits the NuGet cache
+- [x] Manual check: the second run hits the NuGet cache
 
 **Dependencies:** T3, T4
 
