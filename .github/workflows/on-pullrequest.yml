@@ -83,3 +83,7 @@ jobs:
         shell: pwsh
         working-directory: StudentCourseTranscript-Extension
         run: ./eng/Invoke-ExtensionBuild.ps1
+
+      - name: TEMP diagnostic
+        if: failure()
+        run: find StudentCourseTranscript-Extension/package/MetaEdOutput -maxdepth 3 | head -60
