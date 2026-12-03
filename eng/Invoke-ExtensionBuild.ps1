@@ -34,8 +34,8 @@ $StandardVersion  = '6.1.0'
 $ExtensionVersion = '1.0.0'
 $ExtensionName    = 'EdFiX'
 $ProjectName      = 'EdFi.Ods.Extensions.EdFiX'
-# Interim decision (SPEC Decisions "NuGet audit (NU1903)", revisit in T8).
-$BuildWarningFlag = '-p:WarningsNotAsErrors=NU1903'
+# Interim decision (SPEC Decisions "NuGet audit (NU1902/NU1903)", revisit in T8).
+$BuildWarningFlag = '-p:WarningsNotAsErrors=NU1902%3BNU1903'
 
 # ---- Paths: derived from the script location, never from the cwd ----------
 $RepoRoot    = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
