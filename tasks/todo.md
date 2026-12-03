@@ -14,7 +14,7 @@ PR #4 (DATASTD-2736) merges, or after rebasing onto it.
 **Acceptance criteria:**
 
 - [x] `metaed-config.json` has `"defaultPluginTechVersion": "7.3"` and no other changes
-- [x] `package/MetaEdOutput/EdFiX/` has `ApiMetadata/ApiModel-*.json`, `Database/SQLServer/ODS`, `Database/PostgreSQL/ODS`, `XSD` (if not, update the spec's copy map)
+- [x] `package/MetaEdOutput/` (extension output at the root, not under `EdFiX/`; see SPEC copy map) has `ApiMetadata/ApiModel-*.json`, `Database/SQLServer/ODS`, `Database/PostgreSQL/ODS`, `XSD` (if not, update the spec's copy map)
 
 **Verification:**
 
@@ -31,7 +31,7 @@ PR #4 (DATASTD-2736) merges, or after rebasing onto it.
 
 **Description:** Create the extension project from the `Ed-Fi-ODS` `v7.3.2`
 template (`Template_Project.csproj`, `assemblyMetadata.json`,
-`Marker_EdFi_Ods_Extensions_ExtensionName.cs`). Set `StandardVersion=6.2.0`,
+`Marker_EdFi_Ods_Extensions_ExtensionName.cs`). Set `StandardVersion=6.2.0` (since changed to 6.1.0, see SPEC Decisions "Data Standard"),
 `ExtensionVersion=1.0.0`, `net10.0`, `TreatWarningsAsErrors=true`, and
 `ProjectReference`s through `$(EdFiOdsPath)`. Add a repo-root
 `Directory.Packages.props` (defines `EdFiOdsPath`, imports Ed-Fi-ODS's central
@@ -67,11 +67,11 @@ feed). Ignore `Versions/`, `bin/`, `obj/` and `.tools/`. Drop the template's
 (default `../Ed-Fi-ODS`), `-MetaEdOutput` (default
 `package/MetaEdOutput`), `-CodeGenVersion` (default `7.3.20183`, defined
 once). Steps: (1) clear and fill
-`EdFi.Ods.Extensions.EdFiX/Versions/1.0.0/Standard/6.2.0/Artifacts/` using the
+`EdFi.Ods.Extensions.EdFiX/Versions/1.0.0/Standard/6.1.0/Artifacts/` using the
 copy map, renaming the single `ApiModel-*.json` to `ApiModel-EXTENSION.json`;
 (2) `dotnet tool install EdFi.Suite3.Ods.CodeGen --version <v> --tool-path .tools`
 from the Ed-Fi feed (skip if already installed at that version); (3) run
-CodeGen with `-r <EdFiOdsPath> -e SQLServer --standardVersion 6.2.0
+CodeGen with `-r <EdFiOdsPath> -e SQLServer --standardVersion 6.1.0
 --extensionVersion 1.0.0 --extensionPaths <project>`; (4) `dotnet build` the
 project with `-p:WarningsNotAsErrors=NU1903` (interim, see SPEC Decisions and
 T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPreference='Stop'`, and a
