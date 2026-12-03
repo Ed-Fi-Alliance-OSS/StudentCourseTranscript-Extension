@@ -83,14 +83,3 @@ jobs:
         shell: pwsh
         working-directory: StudentCourseTranscript-Extension
         run: ./eng/Invoke-ExtensionBuild.ps1
-
-      - name: TEMP diagnostic
-        if: failure()
-        run: |
-          cd StudentCourseTranscript-Extension/EdFi.Ods.Extensions.EdFiX
-          dotnet nuget config paths
-          dotnet nuget list source
-          find .. ../../Ed-Fi-ODS -maxdepth 2 -iname 'nuget.config'
-          cat ~/.nuget/NuGet/NuGet.Config
-          dotnet restore EdFi.Ods.Extensions.EdFiX.csproj -v:d -p:EdFiOdsPath=$GITHUB_WORKSPACE/Ed-Fi-ODS -p:WarningsNotAsErrors=NU1902%3BNU1903 > $RUNNER_TEMP/r.log 2>&1 || true
-          grep -n -i "Newtonsoft.Json\|settings\|NuGet.Config\|sources" $RUNNER_TEMP/r.log | cut -c1-260 | head -60
