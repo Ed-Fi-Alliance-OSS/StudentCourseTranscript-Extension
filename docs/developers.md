@@ -13,6 +13,10 @@ is, see the [README](../README.md). For the CI design, see the
   together.
 - `EdFi.Ods.Extensions.EdFiX/`: the C# extension project that ODS/API CodeGen
   fills and that CI compiles.
+- `Directory.Packages.props`: sets `EdFiOdsPath`, the path to the
+  `Ed-Fi-ODS` checkout, and imports its central package versions.
+- `NuGet.Config`: the NuGet sources (nuget.org and the Ed-Fi Azure Artifacts
+  feed) used to install CodeGen and restore the project.
 - `eng/Invoke-ExtensionBuild.ps1`: runs CodeGen and the compile, in CI and
   locally.
 
@@ -24,7 +28,9 @@ is, see the [README](../README.md). For the CI design, see the
 ## Editing the model
 
 When editing in VS Code, open the `package` folder in a workspace along with
-the `Ed-Fi-Model` folder, checked out at branch `DS-6.2-ME-3.x`.
+the `Ed-Fi-Model` folder, checked out at branch `DS-6.2-ME-3.x`. That is the
+6.2 reference model for the editor; the command line build below uses the
+packaged 6.1 model for now.
 
 ## Building the model with MetaEd
 
@@ -86,11 +92,14 @@ files (`Versions/`, `bin/`, `obj/`, `.tools/`) are git-ignored.
 
 ## Pull request checks
 
-The "On Pull Request" workflow runs for pull requests to `DS-*` branches:
+The "On Pull Request" workflow runs for pull requests to `DS-*` branches,
+and can also be run manually. Its jobs:
 
-1. `metaed-build`: `npm ci` and `npm start`, then uploads the MetaEd output as
+1. `scan-actions-bidi`: scans the repository for bidirectional-text (BIDI)
+   attacks.
+2. `metaed-build`: `npm ci` and `npm start`, then uploads the MetaEd output as
    an artifact (kept for 7 days).
-2. `ods-codegen-build`: checks out `Ed-Fi-ODS` at `v7.3.2` and runs
+3. `ods-codegen-build`: checks out `Ed-Fi-ODS` at `v7.3.2` and runs
    `eng/Invoke-ExtensionBuild.ps1` on that artifact.
 
 A MetaEd error, a CodeGen failure or a compiler warning fails the check.

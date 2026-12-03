@@ -34,7 +34,8 @@ The model sources are in [`package/`](package/).
 This is a proposed model. Each pull request is checked by building the model
 with MetaEd, generating ODS/API 7.3 C# code from it and compiling that code.
 The build currently uses the published Data Standard 6.1 model, because
-ODS/API 7.3 has no 6.2 core model to generate code against. See
+ODS/API 7.3 has no 6.2 core model to generate code against. It will move to
+6.2 when an ODS/API release ships the 6.2.0 core model. See
 [ADR 0001](docs/adr/0001-ci-ods-codegen-check.md).
 
 ## Contributing
