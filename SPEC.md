@@ -35,7 +35,7 @@ Users:
 | `Ed-Fi-ODS` ref | Tag **`v7.3.2`**, pinned in the workflow by commit `e489317ea77f245aff99d57374165c238848f9a0`. |
 | `metaed-config.json` | The tech version change is a task in this work, not part of the separate open PR. |
 | PR trigger | Unchanged: PRs into `DS-*` branches (this repo has no `main` branch). |
-| MetaEd output | The `metaed-build` job uploads `package/MetaEdOutput` as a workflow artifact. Reviewers can download it, and the `ods-codegen-build` job uses it. |
+| MetaEd output | The `metaed-build` job uploads `package/MetaEdOutput` as a workflow artifact, kept for 7 days (`retention-days: 7`). Reviewers can download it, and the `ods-codegen-build` job uses it. |
 | NuGet audit (NU1902, NU1903) | **Interim, to be revisited before merge (T8).** NU1902 (moderate) was added after CI showed `MessagePack` 3.1.4 moderate advisories failing the extension project's restore under its `TreatWarningsAsErrors`. `%3B` is MSBuild's escape for `;` in a command-line property value. At `v7.3.2`, `EdFi.Ods.Common` (`MessagePack` 3.1.4) and `EdFi.Ods.Api` (`Microsoft.OpenApi.Readers` 1.6.28) have known high-severity advisories. Those projects set `TreatWarningsAsErrors`, so NuGet's NU1903 audit warning fails restore. Every `dotnet restore` / `dotnet build` passes `-p:WarningsNotAsErrors=NU1902%3BNU1903`. The global property flows to the Ed-Fi-ODS project references, and the advisories stay visible as warnings in the log. No Ed-Fi-ODS project sets `WarningsNotAsErrors`, so nothing is overridden. |
 
 ## Assumptions

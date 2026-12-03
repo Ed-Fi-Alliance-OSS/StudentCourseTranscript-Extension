@@ -40,6 +40,7 @@ jobs:
           name: MetaEdOutput
           path: package/MetaEdOutput
           if-no-files-found: error
+          retention-days: 7
 
   ods-codegen-build:
     name: Run ODS/API CodeGen and build the extension
