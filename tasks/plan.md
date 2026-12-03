@@ -65,7 +65,7 @@ T4–T6. Everything else is sequential.
 ### Phase 1: Local end-to-end (highest risk first)
 
 - [x] T1: Set MetaEd plugin tech version to 7.3
-- [ ] T2: Add the `EdFi.Ods.Extensions.EdFiX` project and package config
+- [x] T2: Add the `EdFi.Ods.Extensions.EdFiX` project and package config
 - [ ] T3: Add `eng/Invoke-ExtensionBuild.ps1`
 
 ### Checkpoint A: local proof
@@ -77,7 +77,7 @@ T4–T6. Everything else is sequential.
 ### Phase 2: CI
 
 - [x] T4: Upload `MetaEdOutput` as an artifact in `metaed-build`
-- [ ] T5: Add the `ods-codegen-build` job
+- [x] T5: Add the `ods-codegen-build` job
 - [ ] T6: Run negative tests in CI
 
 ### Checkpoint B: CI proof

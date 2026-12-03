@@ -43,11 +43,11 @@ feed). Ignore `Versions/`, `bin/`, `obj/` and `.tools/`. Drop the template's
 
 - [x] Folder and project are named `EdFi.Ods.Extensions.EdFiX`; the marker is `Marker_EdFi_Ods_Extensions_EdFiX`
 - [x] `EdFiOdsPath` defaults to a sibling `../Ed-Fi-ODS` and can be overridden with `-p:EdFiOdsPath=...`
-- [ ] `dotnet restore -p:WarningsNotAsErrors=NU1902%3BNU1903` succeeds with a sibling `Ed-Fi-ODS` at `v7.3.2` (NU1902/NU1903 decision: see SPEC Decisions and T8)
+- [x] `dotnet restore -p:WarningsNotAsErrors=NU1902%3BNU1903 -p:RestoreConfigFile=<repo>/NuGet.Config` succeeds with a sibling `Ed-Fi-ODS` at `v7.3.2` (NU1902/NU1903 decision: see SPEC Decisions and T8; `RestoreConfigFile` added in T5 to avoid NU1100; proven by the restore inside the build in CI run 47030006470)
 
 **Verification:**
 
-- [ ] `dotnet restore ./EdFi.Ods.Extensions.EdFiX -p:WarningsNotAsErrors=NU1902%3BNU1903` exits 0
+- [x] `dotnet restore ./EdFi.Ods.Extensions.EdFiX -p:WarningsNotAsErrors=NU1902%3BNU1903 -p:RestoreConfigFile=<repo>/NuGet.Config` exits 0 (CI run 47030006470)
 - [x] Manual check: `git status` shows no `bin/`, `obj/` or `Versions/`
 
 **Dependencies:** None (can start in parallel with T1)
@@ -80,7 +80,7 @@ T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPref
 **Acceptance criteria:**
 
 - [x] With `npm start` output and a sibling `Ed-Fi-ODS` at `v7.3.2`, the script exits 0 and the build has no warnings other than the accepted NU1902/NU1903 audit warnings (see T8)
-- [ ] The script exits non-zero with a clear message if: `Ed-Fi-ODS` is missing, MetaEd output is missing, there isn't exactly one `ApiModel-*.json`, CodeGen fails, or the build fails
+- [x] The script exits non-zero with a clear message if: `Ed-Fi-ODS` is missing, MetaEd output is missing, there isn't exactly one `ApiModel-*.json`, CodeGen fails, or the build fails (Ed-Fi-ODS and ApiModel cases run locally; MetaEd output missing: CI run 47020795282; CodeGen failure: 47021440807; build failure: 47024171829)
 - [ ] Re-running is idempotent, and `git status` stays clean
 
 **Verification:**
