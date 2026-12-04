@@ -154,7 +154,7 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 | NFR-2 | Security | Actions added by this check are pinned by SHA to versions on the Ed-Fi action allowlist. Permissions are `read-all`. No secrets are used. Only public sources are used, for example nuget.org, the npm registry, GitHub Actions, the Ed-Fi Azure Artifacts feed and the public Ed-Fi-ODS repository. |
 | NFR-3 | Performance | NuGet packages are cached between runs, and only the part of Ed-Fi-ODS that the build needs is checked out. |
 | NFR-4 | Maintainability | Build logic lives in one script. Failure messages are specific enough to act on without reading the script. |
-| NFR-5 | Portability | The script is intended to run on Windows, macOS and Linux with PowerShell 7. Only Linux (CI) has been verified. |
+| NFR-5 | Portability | The script is intended to run on Windows, macOS and Linux with PowerShell 7. Linux (CI) and Windows (manual) have been verified. |
 | NFR-6 | Footprint | The check adds no tracked files to this repository beyond the project, script and configuration it needs, and no `global.json` to either repository. Generated and build output in this repository is git-ignored. |
 
 ## 7. Acceptance criteria and verification
@@ -174,10 +174,10 @@ Runs are in
 | AC-8 | `namespaceName` is set and CodeGen succeeds. | FR-10 | Green run 47032236606. The failure without it is recorded in repository history (commit a56ba03). |
 | AC-9 | Pins, action SHAs, `read-all` and no secrets. | FR-18 to FR-21, NFR-1, NFR-2 | Review of `.github/workflows/on-pullrequest.yml` and the script. |
 | AC-10 | NuGet cache is used. | NFR-3 | Run 47028984239 and later runs logged a NuGet cache hit. |
-| AC-11 | Local run follows the same steps as CI (SDK may differ) and leaves a clean tree. | FR-11, FR-12, FR-14 | **Not yet verified.** See section 9. |
-| AC-12 | Re-running the script is idempotent. | FR-15 | **Not yet verified.** See section 9. |
-| AC-13 | Runs on Windows and macOS. | NFR-5 | **Not verified.** Only Linux (CI) has run it. |
-| AC-14 | `README.md` and `AGENTS.md` document the check. | FR-13 | **Open.** `AGENTS.md` has a note about the 6.1 build target. `README.md` does not yet describe the new check. |
+| AC-11 | Local run follows the same steps as CI (SDK may differ) and leaves a clean tree. | FR-11, FR-12, FR-14 | Verified manually by the product owner on a local machine. |
+| AC-12 | Re-running the script is idempotent. | FR-15 | Verified manually by the product owner (repeated local runs). |
+| AC-13 | Runs on Windows and macOS. | NFR-5 | Linux (CI) and Windows (manual, product owner) verified. macOS is not a priority and is unverified. |
+| AC-14 | `README.md` and `AGENTS.md` document the check. | FR-13 | `docs/developers.md` documents local setup and the PR checks; `AGENTS.md` points to it; `README.md` describes the extension. |
 | AC-15 | No tracked-file or `global.json` footprint beyond the intended files. | NFR-6 | Review of the pull request diff. |
 
 NFR-4 is verified by review only.
@@ -221,16 +221,11 @@ so the exemption suppressed nothing. The script now has an optional
 future dependency advisories. CI passes no codes, so every warning fails the
 build. See ADR 0001, Decision 9.
 
-### Local end-to-end verification pending
+### Local verification (closed)
 
-Fail-fast input checks have been run locally (AC-7). Still pending: a full
-local end-to-end run by a developer, and the idempotent re-run (AC-11,
-AC-12).
-
-### Documentation and portability pending
-
-`README.md` and `AGENTS.md` do not yet describe the check (AC-14). Windows
-and macOS are unverified (AC-13).
+The product owner ran the full local end-to-end build, including repeated
+runs, and ran it on Windows (AC-11, AC-12, AC-13). macOS is not a priority.
+The documentation is in place (AC-14).
 
 ## 10. Future work
 

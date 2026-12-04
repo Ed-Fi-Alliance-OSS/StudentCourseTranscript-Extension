@@ -20,9 +20,8 @@ We added a check that runs MetaEd, then ODS/API 7.3 CodeGen, then `dotnet
 build` of a new `EdFi.Ods.Extensions.EdFiX` project, and fails if any step
 fails or the compiler reports a warning. Model authors get feedback before
 merge. Developers can run the same CodeGen and compile steps locally with one
-script; local and CI parity is by design. A full local end-to-end run and an
-idempotent re-run have not yet been verified (only the script's fail-fast input
-checks were run locally).
+script. The product owner has run the full local build, including repeated
+runs, on Linux and Windows.
 
 This ADR records the decisions that shaped the check and the facts that forced
 several of them. Where the implementation had to depart from what we first
@@ -399,8 +398,8 @@ days.
   (head `f1b83f5`; the temporary change was commit `00d1828`) shows a CS0219
   warning failing the build.
 
-Not yet verified: a full local end-to-end run, an idempotent re-run, and
-Windows or macOS.
+The product owner verified a full local end-to-end run and repeated runs
+manually, including on Windows. macOS is unverified and not a priority.
 
 ## Consequences (overall)
 
@@ -408,8 +407,8 @@ Windows or macOS.
 
 - PRs now prove that the extension works through CodeGen and compiles against
   the ODS/API, not only in MetaEd.
-- One script for CI and local runs, so they are designed to behave alike
-  (local end-to-end parity is not yet verified).
+- One script for CI and local runs, so they behave alike (verified manually
+  by the product owner).
 - Pinned inputs and a secret-free workflow with read-only token permissions.
 - Failures are explicit; empty or stale output cannot pass.
 

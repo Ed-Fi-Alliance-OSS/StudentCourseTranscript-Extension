@@ -6,5 +6,8 @@
   },
   "scripts": {
     "start": "npx cross-env NODE_NO_WARNINGS=1 LOG_LEVEL=error node --no-deprecation node_modules/@edfi/metaed-console/dist/index.js -c ./metaed-config.json -a"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

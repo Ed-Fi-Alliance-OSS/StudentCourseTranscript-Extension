@@ -14,8 +14,8 @@ that adds a `StudentCourseTranscript` entity.
 ## Layout
 
 - `metaed-config.json` builds two projects together: the Ed-Fi 6.2 core model
-  (`node_modules/@edfi/ed-fi-model-6.2`) and this extension (`package/`, project
-  `StudentCourseTranscript`, namespace `EdFiX`).
+  (`node_modules/@edfi/ed-fi-model-6.2`) and this extension (`package/`,
+  namespace `EdFiX`).
 - Extension sources live in `package/`, one folder per MetaEd entity type:
   `package/Domain/`, `package/DomainEntity/`, `package/Descriptor/`. Add new
   entities in the matching folder (e.g. `package/Common/` for a `Common`).
@@ -29,12 +29,11 @@ that adds a `StudentCourseTranscript` entity.
 ```shell
 npm ci        # install packages
 npm start     # run the build; output is in package/MetaEdOutput/
-
-# show only errors
-npm start 2>&1 | grep '"level":"error"'
 ```
 
-- Logs are JSON lines; treat any `{"level":"error"...}` line as a build failure.
+- `npm start` exits non-zero when the build reports an error; use its exit
+  code as the pass/fail check. Logs are JSON lines, and any
+  `{"level":"error"...}` line describes a failure.
 - CLI help: `node node_modules/@edfi/metaed-console/dist/index.js --help`
 - CI also runs ODS/API CodeGen and compiles the C# extension
   (`eng/Invoke-ExtensionBuild.ps1`). Local setup and troubleshooting are in

@@ -44,10 +44,18 @@ npm ci       # install packages
 npm start    # build; output is in package/MetaEdOutput/
 ```
 
-Logs are JSON lines. Treat any `"level":"error"` line as a failure:
+`npm start` exits with a non-zero code when the build reports an error, so
+use its exit code as the pass/fail check. The log is JSON lines, and each
+`"level":"error"` line describes one problem. To list only those lines:
 
 ```shell
+# bash or zsh (grep exits 1 when there are no errors to show)
 npm start 2>&1 | grep '"level":"error"'
+```
+
+```powershell
+# PowerShell
+npm start 2>&1 | Select-String '"level":"error"'
 ```
 
 ## Generating and compiling the C# extension
