@@ -137,7 +137,7 @@ generated extension, on every pull request.
 
 | ID | Area | Requirement |
 | --- | --- | --- |
-| NFR-1 | Determinism | Pinned: the Ed-Fi-ODS commit, the CodeGen version, the MetaEd plugin tech version (7.3), and the SHA-pinned actions. Tool and dependency versions are pinned so results are reproducible, including the .NET 10 major version in CI (local runs use the developer's SDK, version 10 or later). The runner environment and NuGet packages resolved within Ed-Fi-ODS's central package versions may float within the pinned major versions. |
+| NFR-1 | Determinism | Results are reproducible: the Ed-Fi-ODS release, the CodeGen version, the MetaEd plugin tech version (7.3), the GitHub Actions used and the .NET major version in CI (10) are pinned. Local runs use the developer's SDK, version 10 or later. The runner environment and transitive packages may float within those pins. |
 | NFR-2 | Security | Actions added by this check are pinned by SHA to versions on the Ed-Fi action allowlist. Token permissions are read-only. No secrets are used. Only public sources are used, for example nuget.org, the npm registry, GitHub Actions, the Ed-Fi Azure Artifacts feed and the public Ed-Fi-ODS repository. |
 | NFR-3 | Performance | Repeat runs reuse previously restored NuGet packages, and retrieval of Ed-Fi-ODS source is limited to what the build needs. |
 | NFR-4 | Maintainability | Build logic is kept in one place shared by CI and local runs. Failure messages are specific enough to act on without reading the build logic. |
