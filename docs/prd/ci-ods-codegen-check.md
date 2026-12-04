@@ -30,8 +30,7 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
 1. Give model authors feedback before merge that the extension works in the
    ODS/API 7.3, not just in MetaEd.
 2. Fail the check on any MetaEd error, CodeGen error, compiler error or build
-   warning (including NuGet restore warnings), apart from the interim
-   exemption in FR-8.
+   warning (including NuGet restore warnings). CI exempts no warning code.
 3. Let developers reproduce the CI result locally with one script, after
    running `npm start`.
 4. Let reviewers inspect the MetaEd output of a pull request.
@@ -75,24 +74,21 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
   generated NHibernate mapping files, the check fails.
 - **FR-6.** A compiler error fails the check.
 - **FR-7.** Any build warning in the extension project, including NuGet
-  restore warnings, fails the build, except the interim exemption in FR-8.
-  The Ed-Fi-ODS projects that the extension references also set
+  restore warnings, fails the build; CI exempts no warning code. The
+  Ed-Fi-ODS projects that the extension references also set
   warnings-as-errors, so their warnings would fail the build too (inferred
-  from their project files at v7.3.2, not observed in CI). This
-  is why the current exemption in FR-8 is global; whether it can be
-  narrowed is open (see section 9).
-- **FR-8.** (Interim, see section 9.) The build is run with the global
-  property `-p:WarningsNotAsErrors=NU1902;NU1903` (the script escapes the
-  semicolon as `%3B`). Those two NuGet audit
-  codes are therefore not errors for any project in the build graph,
-  whichever package raises them. Today they come from MessagePack 3.1.4,
-  Microsoft.OpenApi.Readers 1.6.28 and System.Security.Cryptography.Pkcs
-  9.0.4 through the Ed-Fi-ODS v7.3.2 projects. At v7.3.2-patch1 these
-  packages are updated, and run 47223125142 shows no NU1902/NU1903 warnings.
-  NU1902 first appeared in the extension project's own restore of those
-  transitive packages. No other warning code is exempt.
-
-### Artifacts
+  from their project files at v7.3.2, not observed in CI).
+- **FR-8.** There is no exemption by default. The build script has an
+  optional `-WarningsNotAsErrors` parameter (an array of warning codes, each
+  matching `^[A-Za-z]+[0-9]+$`, empty by default) for temporary local triage,
+  for example of a new NuGet audit advisory in a dependency. When codes are
+  given, the script logs them and passes
+  `-p:WarningsNotAsErrors=<codes joined by %3B>` to `dotnet build`, as a
+  global property that applies to every project in the build graph. The
+  workflow passes no codes. History: the NU1902/NU1903 exemption was needed
+  at v7.3.2 (MessagePack 3.1.4, Microsoft.OpenApi.Readers 1.6.28 and
+  System.Security.Cryptography.Pkcs 9.0.4) and was removed on 2026-12-04
+  because run 47223125142 at v7.3.2-patch1 showed no NU1902/NU1903 warnings.
 
 - **FR-9.** The MetaEd output is downloadable from each workflow run for
   7 days. The MetaEd stage fails if there is no output to upload.
@@ -216,15 +212,14 @@ The product owner has stated the extension has no hard requirement for 6.2,
 so documentation continues to say 6.2. Revisit when an ODS/API release ships
 6.2.0.
 
-### NuGet audit warnings NU1902 and NU1903
+### NuGet audit warnings NU1902 and NU1903 (closed 2026-12-04)
 
-To be decided before this PR merges (DATASTD-2737). The current exemption is
-global (FR-8): it applies to every project in the build graph and to any
-package that raises those codes, not only the two packages named today.
-Narrowing its scope is part of the open decision, as is whether to keep it
-at all. It does not exempt any other warning. Since the pin moved to
-v7.3.2-patch1, run 47223125142 built with no NU1902/NU1903 warnings, so the
-exemption currently suppresses nothing.
+Decided (DATASTD-2737): the hard-coded exemption was removed. Since the pin
+moved to v7.3.2-patch1, run 47223125142 built with no NU1902/NU1903 warnings,
+so the exemption suppressed nothing. The script now has an optional
+`-WarningsNotAsErrors` parameter, empty by default (FR-8), for local triage of
+future dependency advisories. CI passes no codes, so every warning fails the
+build. See ADR 0001, Decision 9.
 
 ### Local end-to-end verification pending
 

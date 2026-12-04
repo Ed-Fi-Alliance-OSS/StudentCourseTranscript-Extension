@@ -88,7 +88,7 @@ T4–T6. Everything else is sequential.
 ### Phase 3: Docs
 
 - [x] T7: Update README.md and AGENTS.md
-- [ ] T8: Revisit the interim NU1902/NU1903 (`WarningsNotAsErrors`) decision before merge
+- [x] T8: Revisit the interim NU1902/NU1903 (`WarningsNotAsErrors`) decision before merge (decided 2026-12-04: exemption removed, optional `-WarningsNotAsErrors` parameter; ADR 0001 Decision 9)
 
 ### Checkpoint C: complete
 

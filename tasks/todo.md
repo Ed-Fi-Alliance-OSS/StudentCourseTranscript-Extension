@@ -222,9 +222,10 @@ patched versions (spec "Ask first").
 
 **Acceptance criteria:**
 
-- [ ] A human has made the final decision, and it is recorded in SPEC.md
-  "Decisions" (the "Interim" wording is removed)
-- [ ] The script, workflow and docs match that decision
+- [x] A human has made the final decision, and it is recorded in ADR 0001
+  Decision 9 (SPEC.md is not edited and still carries the "Interim" wording)
+- [x] The script, workflow and docs match that decision (exemption removed;
+  optional `-WarningsNotAsErrors` parameter, empty by default)
 
 **Verification:**
 
@@ -241,6 +242,6 @@ possibly `Directory.Packages.props`, `README.md`
 ## Checkpoint C: complete
 
 - [ ] All 9 spec success criteria met
-- [ ] T8 NU1902/NU1903 decision final
+- [x] T8 NU1902/NU1903 decision final
 - [ ] `/review-model-pr` run
 - [ ] PR #5 marked ready for review

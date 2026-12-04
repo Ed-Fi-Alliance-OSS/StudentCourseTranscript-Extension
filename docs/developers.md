@@ -87,8 +87,19 @@ files (`Versions/`, `bin/`, `obj/`, `.tools/`) are git-ignored.
 - **The script stops before CodeGen.** It checks its inputs first: the
   `Ed-Fi-ODS` folder (exact, case-sensitive name), the MetaEd output folders,
   and exactly one API model file. The message names the problem.
-- **NU1902 or NU1903 warnings.** Known advisories in ODS/API 7.3 dependencies.
-  They are exempted for now; see ADR 0001, Decision 9.
+- **A warning fails the build (for example NU1902 or NU1903 audit warnings).**
+  Every warning is an error by default, and CI exempts none. To triage a new
+  dependency advisory locally, pass the code with `-WarningsNotAsErrors`; the
+  warning stays visible in the log:
+
+  ```shell
+  pwsh ./eng/Invoke-ExtensionBuild.ps1 -WarningsNotAsErrors NU1902,NU1903
+  ```
+
+  Each entry must be a warning code (letters then digits). The exemption is
+  global, so it covers every project in the build graph. Use it for triage
+  only and fix the cause (usually by moving the `Ed-Fi-ODS` pin); see ADR 0001,
+  Decision 9.
 
 ## Pull request checks
 

@@ -16,12 +16,24 @@
 
 .PARAMETER CodeGenVersion
     Version of the EdFi.Suite3.Ods.CodeGen tool. Pinned; change it here only.
+
+.PARAMETER WarningsNotAsErrors
+    Optional. Warning codes (for example NU1902) that should not fail the
+    build. For temporary triage only, such as a new NuGet audit advisory in a
+    dependency; do not commit a fix that relies on it. Each code is letters
+    followed by digits. Pass several as a comma-separated list (commas also work under
+    'pwsh -File'). The codes are
+    passed to 'dotnet build' as a global property, so they apply to every
+    project in the build graph, including the Ed-Fi-ODS references.
+    Default: none, so every warning is an error. CI passes none.
+    Example: -WarningsNotAsErrors NU1902,NU1903
 #>
 [CmdletBinding()]
 param(
     [string] $EdFiOdsPath,
     [string] $MetaEdOutput,
-    [string] $CodeGenVersion = '7.3.20183'
+    [string] $CodeGenVersion = '7.3.20183',
+    [string[]] $WarningsNotAsErrors = @()
 )
 
 Set-StrictMode -Version Latest
@@ -34,8 +46,6 @@ $StandardVersion  = '6.1.0'
 $ExtensionVersion = '1.0.0'
 $ExtensionName    = 'EdFiX'
 $ProjectName      = 'EdFi.Ods.Extensions.EdFiX'
-# Interim; see docs/adr/0001-ci-ods-codegen-check.md, Decision 9.
-$BuildWarningFlag = '-p:WarningsNotAsErrors=NU1902%3BNU1903'
 
 # ---- Paths: derived from the script location, never from the cwd ----------
 $RepoRoot    = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -70,6 +80,15 @@ Write-Step 'Step 0/4: Validate inputs'
 
 $EdFiOdsPath  = Resolve-InputPath $EdFiOdsPath '../Ed-Fi-ODS'
 $MetaEdOutput = Resolve-InputPath $MetaEdOutput 'package/MetaEdOutput'
+
+# 'pwsh -File' passes 'A,B' as one string, so accept commas as separators too.
+$WarningsNotAsErrors = @($WarningsNotAsErrors | ForEach-Object { $_ -split ',' })
+# Strict pattern: nothing else can be injected into the MSBuild argument.
+foreach ($code in $WarningsNotAsErrors) {
+    if ($code -cnotmatch '^[A-Za-z]+[0-9]+$') {
+        throw "Invalid -WarningsNotAsErrors entry '$code'. Each entry must be a warning code such as NU1902 (letters followed by digits). Pass several as a comma-separated list."
+    }
+}
 
 if (-not (Test-Path -LiteralPath $EdFiOdsPath -PathType Container)) {
     throw "Ed-Fi-ODS checkout not found at '$EdFiOdsPath'. Clone Ed-Fi-ODS (tag v7.3.2-patch1) next to this repo or pass -EdFiOdsPath."
@@ -221,14 +240,19 @@ Write-Host "CodeGen produced $($generatedCs.Count) .cs and $($generatedHbm.Count
 Write-Step "Step 4/4: Build $ProjectName"
 
 Write-Host "dotnet SDK: $(& dotnet --version)"
+$warningArgs = @()
+if ($WarningsNotAsErrors.Count -gt 0) {
+    # %3B is MSBuild's escape for ';' inside a -p: value.
+    $warningArgs = @("-p:WarningsNotAsErrors=$($WarningsNotAsErrors -join '%3B')")
+    Write-Host "Warnings exempt from TreatWarningsAsErrors (triage only): $($WarningsNotAsErrors -join ', ')"
+}
 # RestoreConfigFile makes every project in the graph (this one and the
 # Ed-Fi-ODS ones, which have their own NuGet.Config) restore with the same
 # sources and source mapping; mixed settings caused NU1100 for this project.
-Invoke-Native "Build of $ProjectName" 'dotnet' @(
-    'build', $ProjectDir,
-    $BuildWarningFlag,
+$buildArgs = @('build', $ProjectDir) + $warningArgs + @(
     "-p:RestoreConfigFile=$NuGetConfig",
     "-p:EdFiOdsPath=$EdFiOdsPath")
+Invoke-Native "Build of $ProjectName" 'dotnet' $buildArgs
 
 Write-Host ''
 Write-Host 'Extension build succeeded.'

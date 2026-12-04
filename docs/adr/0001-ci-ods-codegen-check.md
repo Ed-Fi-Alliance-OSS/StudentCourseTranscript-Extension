@@ -1,7 +1,7 @@
 # ADR 0001: Run ODS/API CodeGen and compile the extension on every pull request
 
-- Status: Accepted, with Decision 9 (NU1902/NU1903 audit warnings)
-  provisional. It is open and must be settled before merge.
+- Status: Accepted. Decision 9 (NU1902/NU1903 audit warnings) was decided on
+  2026-12-04.
 - Date: 2026-12-03
 - Jira: [DATASTD-2737](https://edfi.atlassian.net/browse/DATASTD-2737)
 - Requirements: `docs/prd/ci-ods-codegen-check.md`
@@ -59,7 +59,7 @@ Artifacts feed. The CodeGen version is defined once, in the build script.
 `e489317ea77f245aff99d57374165c238848f9a0`) to `v7.3.2-patch1` (commit
 `b490b0a260bd671b4dfde943efa22764c45aa579`) at the product owner's request,
 because the patch updates the dependencies behind the NU1902/NU1903 warnings.
-See Decision 9.
+See Decision 9, which was decided on 2026-12-04: the exemption was removed.
 
 **Rationale.** MetaEd output, CodeGen, the Ed-Fi-ODS project references and the
 runtime naming conventions have to agree with one ODS/API line. Pinning the
@@ -236,7 +236,7 @@ commit did; it was reverted once the real cause was found).
 **Consequences.** Model authors must keep `namespaceName` set; the script's
 validation reports a missing `EdFiX/` output folder.
 
-### 9. Warnings as errors, with an interim exemption for NuGet audit (open)
+### 9. Warnings as errors, with an interim exemption for NuGet audit (decided 2026-12-04: exemption removed)
 
 **Decision.** Keep `TreatWarningsAsErrors` on the extension project. As a
 provisional exemption, pass `-p:WarningsNotAsErrors=NU1902%3BNU1903` to
@@ -259,7 +259,8 @@ exempt whenever those projects were built in CI. We could not fix those
 dependencies in a pinned upstream checkout. The product owner approved the
 exemption as an interim.
 
-**Status: Provisional, to be decided before merge.**
+**Status: Decided (2026-12-04). The text above is the original provisional
+decision, kept as the historical record; see the 2026-12-04 note below.**
 
 *Update 2026-12-03.* Ed-Fi-ODS `v7.3.2-patch1` raises `MessagePack` to 3.1.9,
 `Microsoft.OpenApi` to 2.7.5 and `Microsoft.OpenApi.Readers` to 1.6.30, and
@@ -269,6 +270,15 @@ new root `Directory.Build.targets`). With the pin moved to that tag, [run 472231
 remain. The exemption is still in place, so it no longer suppresses anything.
 Removing it is the pending decision. The package list above was observed at
 `v7.3.2` only.
+
+*Decided 2026-12-04.* The hard-coded exemption was removed because run
+47223125142 at `v7.3.2-patch1` showed no NU1902/NU1903 warnings. The build
+script now takes an optional `-WarningsNotAsErrors` parameter (an array of
+warning codes, each matching `^[A-Za-z]+[0-9]+$`) that is empty by default, so
+CI treats every warning as an error. The parameter is meant for local triage
+of future dependency advisories; when used, it is passed to `dotnet build` as
+the same global property described above. The "Consequences" paragraph below
+describes the provisional state and no longer applies.
 
 **Alternatives considered.**
 
@@ -414,8 +424,8 @@ Windows or macOS.
 
 ### Risks
 
-- NU1902/NU1903 exception could hide vulnerable dependencies if left in place
-  without a decision.
+- Triage use of `-WarningsNotAsErrors` could hide vulnerable dependencies if
+  it were left in a committed command; CI passes no codes (Decision 9).
 - Version drift: CodeGen `7.3.20183` is a separate build from the `v7.3.2-patch1`
   source, and the roll-forward setting hides a runtime mismatch.
 - Runner image changes (default SDK) can break the SDK pin.
@@ -426,7 +436,6 @@ Windows or macOS.
   switch back to 6.2 in `metaed-config.json`, `package.json`,
   `package-lock.json`, the csproj `StandardVersion` default and
   `$StandardVersion` in the script (Decision 2).
-- Before merge: decide the NU1902/NU1903 approach (Decision 9).
 - CodeGen or Ed-Fi-ODS versions are bumped, including the ODS/API target,
   tech version, target framework, and the literal `ApiModel-EXTENSION.json`
   assumption.
