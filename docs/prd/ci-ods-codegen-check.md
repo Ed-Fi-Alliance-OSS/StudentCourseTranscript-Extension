@@ -91,16 +91,15 @@ generated extension, on every pull request.
 
 ### Local parity
 
-- **FR-11.** One script performs all CodeGen and compile steps. CI runs the
-  same script that developers run. CI-only logic is limited to checkout,
-  artifact transfer, environment setup and caching. Local runs use the
-  developer's own .NET SDK, which must be version 10 or later because the
-  extension project targets `net10.0`.
+- **FR-11.** CI and developers run the same build logic; CI-only steps are
+  limited to checkout, artifact transfer, environment setup and caching. Local
+  runs use the developer's own .NET SDK, which must be version 10 or later
+  because the extension project targets .NET 10.
 - **FR-12.** By default the script expects an `Ed-Fi-ODS` checkout as a
   sibling folder of this repository and the MetaEd output at the location the
   MetaEd build writes it. Both can be overridden, and the script works from
   any current directory.
-- **FR-13.** Developer documentation (`docs/developers.md`) describes the
+- **FR-13.** Developer documentation describes the
   sibling-clone layout, the local command and what the check verifies.
 
 ### Clean working tree and repeatability
@@ -138,10 +137,10 @@ generated extension, on every pull request.
 
 | ID | Area | Requirement |
 | --- | --- | --- |
-| NFR-1 | Determinism | Pinned: the Ed-Fi-ODS commit, the CodeGen version, the MetaEd plugin tech version (7.3), the npm lockfile, the SHA-pinned actions and the .NET 10 SDK major version (in CI only; local runs use the developer's SDK, version 10 or later). May float: the runner image, the SDK feature band and patch, and NuGet packages resolved within Ed-Fi-ODS's central package versions. |
+| NFR-1 | Determinism | Pinned: the Ed-Fi-ODS commit, the CodeGen version, the MetaEd plugin tech version (7.3), and the SHA-pinned actions. Tool and dependency versions are pinned so results are reproducible, including the .NET 10 major version in CI (local runs use the developer's SDK, version 10 or later). The runner environment and NuGet packages resolved within Ed-Fi-ODS's central package versions may float within the pinned major versions. |
 | NFR-2 | Security | Actions added by this check are pinned by SHA to versions on the Ed-Fi action allowlist. Token permissions are read-only. No secrets are used. Only public sources are used, for example nuget.org, the npm registry, GitHub Actions, the Ed-Fi Azure Artifacts feed and the public Ed-Fi-ODS repository. |
 | NFR-3 | Performance | Repeat runs reuse previously restored NuGet packages, and retrieval of Ed-Fi-ODS source is limited to what the build needs. |
-| NFR-4 | Maintainability | Build logic lives in one script. Failure messages are specific enough to act on without reading the script. |
+| NFR-4 | Maintainability | Build logic is kept in one place shared by CI and local runs. Failure messages are specific enough to act on without reading the build logic. |
 | NFR-5 | Portability | The script is intended to run on Windows, macOS and Linux with PowerShell 7. Linux and Windows are the priority; macOS is not. |
 | NFR-6 | Footprint | The check adds no tracked files to this repository beyond the project, script and configuration it needs, and does not pin the developer's local .NET SDK. Generated and build output in this repository is git-ignored. |
 
@@ -171,7 +170,7 @@ generated extension, on every pull request.
 | --- | --- |
 | Ed-Fi ODS/API | Version 7.3. The public Ed-Fi-ODS repository at release `v7.3.2-patch1` provides core model definitions for Data Standard 4.0.0, 5.2.0 and 6.1.0 only. |
 | CodeGen | `EdFi.Suite3.Ods.CodeGen` 7.3.20183, from the Ed-Fi Azure Artifacts feed. |
-| .NET SDK | Version 10 or later (the extension targets `net10.0`). |
+| .NET SDK | Version 10 or later (the extension targets .NET 10). |
 | MetaEd | Plugin tech version 7.3. |
 | PowerShell | Version 7. |
 
