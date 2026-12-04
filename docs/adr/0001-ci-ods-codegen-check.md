@@ -20,8 +20,7 @@ We added a check that runs MetaEd, then ODS/API 7.3 CodeGen, then `dotnet
 build` of a new `EdFi.Ods.Extensions.EdFiX` project, and fails if any step
 fails or the compiler reports a warning. Model authors get feedback before
 merge. Developers can run the same CodeGen and compile steps locally with one
-script. The product owner has run the full local build, including repeated
-runs, on Linux and Windows.
+script.
 
 This ADR records the decisions that shaped the check and the facts that forced
 several of them. Where the implementation had to depart from what we first
@@ -49,16 +48,17 @@ were tried.
 ### 1. Target ODS/API 7.3 with a pinned Ed-Fi-ODS and a pinned CodeGen
 
 **Decision.** Target ODS/API 7.3. Set MetaEd `defaultPluginTechVersion` to
-`7.3` in `metaed-config.json`. Pin Ed-Fi-ODS to tag `v7.3.2-patch1`, referenced in the
-workflow by commit `b490b0a260bd671b4dfde943efa22764c45aa579`. Use the NuGet
-tool `EdFi.Suite3.Ods.CodeGen` pinned to `7.3.20183` from the Ed-Fi Azure
-Artifacts feed. The CodeGen version is defined once, in the build script.
+`7.3` in `metaed-config.json`. Pin Ed-Fi-ODS to tag `v7.3.2-patch1`,
+referenced in the workflow by commit
+`b490b0a260bd671b4dfde943efa22764c45aa579`. Use the NuGet tool
+`EdFi.Suite3.Ods.CodeGen` pinned to `7.3.20183` from the Ed-Fi Azure Artifacts
+feed. The CodeGen version is defined once, in the build script.
 
 *Update 2026-12-03.* The pin moved from tag `v7.3.2` (commit
 `e489317ea77f245aff99d57374165c238848f9a0`) to `v7.3.2-patch1` (commit
 `b490b0a260bd671b4dfde943efa22764c45aa579`) at the product owner's request,
 because the patch updates the dependencies behind the NU1902/NU1903 warnings.
-See Decision 9, which was decided on 2026-12-04: the exemption was removed.
+See Decision 9: the exemption for those warnings was removed on 2026-12-04.
 
 **Rationale.** MetaEd output, CodeGen, the Ed-Fi-ODS project references and the
 runtime naming conventions have to agree with one ODS/API line. Pinning the
@@ -226,7 +226,7 @@ the expected name, this is one place to update.
 the extension output at the `MetaEdOutput` root, and CodeGen rejected the model
 because `logicalName` must be non-empty. Upstream commit `52ef70f` had removed
 `namespaceName` (from `package/package.json`) to test whether it was needed;
-this build showed that it is. With it, MetaEd writes the output under
+it is needed. With it, MetaEd writes the output under
 `MetaEdOutput/EdFiX/`, which is the layout the script's copy map reads.
 
 **Alternatives considered.** Adapting the script to the root layout (an earlier
@@ -235,70 +235,56 @@ commit did; it was reverted once the real cause was found).
 **Consequences.** Model authors must keep `namespaceName` set; the script's
 validation reports a missing `EdFiX/` output folder.
 
-### 9. Warnings as errors, with an interim exemption for NuGet audit (decided 2026-12-04: exemption removed)
+### 9. Warnings as errors; NuGet audit exemption removed (2026-12-04)
 
-**Decision.** Keep `TreatWarningsAsErrors` on the extension project. As a
-provisional exemption, pass `-p:WarningsNotAsErrors=NU1902%3BNU1903` to
-`dotnet build` (`%3B` is MSBuild's escape for `;`). The exemption is global: it
-is a global MSBuild property, so it applies to every project in the build
-graph, including the Ed-Fi-ODS project references, and to any package that
-raises those two codes. It is not scoped to named packages or projects. The
-advisories still appear in the log as warnings.
+**Decision.** Keep `TreatWarningsAsErrors` on the extension project, and
+exempt no warning codes in CI. The build script has an optional
+`-WarningsNotAsErrors` parameter (an array of warning codes, each matching
+`\A[A-Za-z]+[0-9]+\z`), empty by default, for temporary local triage of
+future dependency advisories. When codes are given, the script logs them and
+passes them to `dotnet build` as the MSBuild global property
+`WarningsNotAsErrors` (joined with the `%3B` escape for `;`). Because it is a
+global property, it applies to every project in the build graph, including the
+Ed-Fi-ODS project references, and to any package that raises those codes.
 
-**Rationale.** As observed in run 47032236606, the build raises NU1902
-(moderate) and NU1903 (high) audit warnings for three packages:
-`MessagePack` 3.1.4, `Microsoft.OpenApi.Readers` 1.6.28 and
-`System.Security.Cryptography.Pkcs` 9.0.4, reached through the Ed-Fi-ODS
-`v7.3.2` projects. The extension csproj's own `TreatWarningsAsErrors` is why
-NU1902 first failed restore (CI showed the `MessagePack` moderate advisories
-failing it). The Ed-Fi-ODS project files at `v7.3.2` also set
-`TreatWarningsAsErrors`, so their audit warnings would fail the build too.
-This is inferred from the project files, not observed: NU1903 was already
-exempt whenever those projects were built in CI. We could not fix those
-dependencies in a pinned upstream checkout. The product owner approved the
-exemption as an interim.
+**Rationale.** With the Ed-Fi-ODS `v7.3.2` pin, the build raised NuGet audit
+warnings NU1902 (moderate) and NU1903 (high) for `MessagePack`,
+`Microsoft.OpenApi.Readers` and `System.Security.Cryptography.Pkcs`. The
+extension csproj's own `TreatWarningsAsErrors` made these fail restore, and
+the Ed-Fi-ODS project files at `v7.3.2` also set `TreatWarningsAsErrors`, so
+their audit warnings would fail the build too. Those dependencies could not
+be fixed in a pinned upstream checkout, so the product owner approved a
+provisional, hard-coded exemption of NU1902 and NU1903.
 
-*Update 2026-12-03.* Ed-Fi-ODS `v7.3.2-patch1` raises `MessagePack` to 3.1.9,
-`Microsoft.OpenApi` to 2.7.5 and `Microsoft.OpenApi.Readers` to 1.6.30, and
-pins `System.Security.Cryptography.Pkcs` to 9.0.21 (a central version plus a
-new root `Directory.Build.targets`). With the pin moved to that tag, [run 47223125142](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47223125142)
-(commit 03e6e14) built with 0 warnings and 0 errors: no NU1902/NU1903 warnings
-remain. The exemption is still in place, so it no longer suppresses anything.
-Removing it is the pending decision. The package list above was observed at
-`v7.3.2` only.
+*Update 2026-12-03.* Ed-Fi-ODS `v7.3.2-patch1` updates `MessagePack`,
+`Microsoft.OpenApi` and `Microsoft.OpenApi.Readers`, and pins
+`System.Security.Cryptography.Pkcs` to a patched version (a central version
+plus a new root `Directory.Build.targets`). With the pin moved to that tag, no
+NU1902/NU1903 warnings remain, so the exemption no longer suppressed anything.
 
-*Decided 2026-12-04.* The hard-coded exemption was removed because run
-47223125142 at `v7.3.2-patch1` showed no NU1902/NU1903 warnings. The build
-script now takes an optional `-WarningsNotAsErrors` parameter (an array of
-warning codes, each matching `\A[A-Za-z]+[0-9]+\z`) that is empty by default, so
-CI treats every warning as an error. The parameter is meant for local triage
-of future dependency advisories; when used, it is passed to `dotnet build` as
-the same global property described above. The "Consequences" paragraph below
-describes the provisional state and no longer applies.
-
-**Status: Decided (2026-12-04). The text above is the original provisional
-decision, kept as the historical record; see the 2026-12-04 note below.**
+*Decided 2026-12-04.* The hard-coded exemption was removed, because
+`v7.3.2-patch1` updates the packages that raised NU1902/NU1903 and no
+exemption is needed. The optional triage parameter replaced it.
 
 **Alternatives considered.**
 
-- No exemption (let the build fail): honest, but the check cannot pass while
-  the pinned ODS carries these advisories. Chosen 2026-12-04, with an
-  optional triage parameter.
-- Narrow the exemption's scope (to named projects or packages): not pursued; the
-  exemption was removed.
+- A permanent, hard-coded exemption of NU1902 and NU1903: needed at `v7.3.2`,
+  but global, so it also covers our own dependencies. Removed once
+  `v7.3.2-patch1` made it unnecessary.
+- Narrow the exemption's scope (to named projects or packages): not pursued;
+  the exemption was removed.
 - Disable NuGet audit (`NuGetAudit=false`): quieter, but hides new advisories
   entirely, including in our own dependencies.
 - Override the vulnerable package versions: needs central-version overrides
   that diverge from the pinned ODS and may break it.
 - Move the Ed-Fi-ODS pin to a release with fixed dependencies: at first no
-  such 7.3 release existed. This was later done with `v7.3.2-patch1`; see the
-  update below.
+  such 7.3 release existed. This was later done with `v7.3.2-patch1`, and is
+  what made the exemption unnecessary.
 
-**Consequences.** Until decided, moderate- and high-severity (NU1902/NU1903)
-audit warnings do not fail the build, but they are visible. Because the
-exemption is global, it also covers our own dependencies. NU1901 and NU1904
-audit warnings and all other warnings, including compiler warnings in
-generated code, still fail it.
+**Consequences.** Every warning fails the build in CI, including NuGet audit
+warnings (NU1901 to NU1904) and compiler warnings in generated code. A new
+advisory in a dependency will fail the check until the dependency is updated
+or, for local triage only, exempted with `-WarningsNotAsErrors`.
 
 ### 10. NuGet restore with a single repo `NuGet.Config`
 
@@ -310,13 +296,9 @@ passes `-p:RestoreConfigFile=<repo>/NuGet.Config` to the build and
 
 **Rationale.** The extension and the Ed-Fi-ODS project references (which have
 their own `NuGet.Config`) must restore with one set of sources and source
-mapping. Without `RestoreConfigFile`, every package failed with NU1100. CI
-history shows `RestoreConfigFile` alone fixed restore. Run 47028118958
-(commit ae986a0, repo `global.json` pinning SDK 10, no `RestoreConfigFile`;
-the SDK used was not logged) still failed NU1100. Run 47028580556 (commit
-7f85af5, the pin plus `RestoreConfigFile`) was green. Run 47029543161
-(commit bca333b, no `global.json`, SDK 11.0.100) was also green, so the pin
-was not needed for restore.
+mapping. Restore failed with NU1100 for every package until the build used the
+repo's `NuGet.Config` through `RestoreConfigFile`. Pinning the SDK with a
+`global.json` did not fix restore, and restore works without the pin.
 
 **Alternatives considered.** Renaming the source keys to match Ed-Fi-ODS and
 adding a repo `global.json` were both tried and found unnecessary for restore
@@ -338,12 +320,12 @@ this one file.
 
 **Rationale.** GitHub runners preinstall SDK 11, which is the default
 `dotnet`; installing 10.0.x with `setup-dotnet` alone does not change which SDK
-runs. The pin (commit 6cdcb6e) is for determinism: CI should not follow
+runs. The pin is for determinism: CI should not follow
 whatever SDK the runner image preinstalls, and it should match the project's
 .NET 10 target (`net10.0`). It is not a restore fix (see Decision 10). The file
 is written to the workspace root, outside both checkouts, so nothing is added
 to either repository and developers are not constrained to one SDK. A repo
-`global.json` was removed in bca333b as unnecessary. CodeGen 7.3.20183 may
+`global.json` was tried and removed as unnecessary. CodeGen 7.3.20183 may
 target an older runtime than the .NET 10 that CI has, so roll-forward is
 needed for it, but it is kept narrow so it does not affect the build.
 
@@ -384,31 +366,13 @@ check expects full SHAs).
 **Consequences.** Action updates need new SHAs. Artifacts expire after 7
 days.
 
-## Verification
-
-- Positive: run
-  [47032236606](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47032236606)
-  (head `7912d32`) is green and uploads the `MetaEdOutput` artifact.
-- Negative, model: run
-  [47031659076](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47031659076)
-  (head `019f04c`, which removes `CourseSequence`) shows a MetaEd error failing
-  `metaed-build`.
-- Negative, compiler: run
-  [47031797238](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47031797238)
-  (head `f1b83f5`; the temporary change was commit `00d1828`) shows a CS0219
-  warning failing the build.
-
-The product owner verified a full local end-to-end run and repeated runs
-manually, including on Windows. macOS is unverified and not a priority.
-
 ## Consequences (overall)
 
 ### Positive
 
 - PRs now prove that the extension works through CodeGen and compiles against
   the ODS/API, not only in MetaEd.
-- One script for CI and local runs, so they behave alike (verified manually
-  by the product owner).
+- One script for CI and local runs, so they behave alike.
 - Pinned inputs and a secret-free workflow with read-only token permissions.
 - Failures are explicit; empty or stale output cannot pass.
 

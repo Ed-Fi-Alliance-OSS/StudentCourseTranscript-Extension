@@ -58,6 +58,13 @@ used in this repo:
 
 Make a small `.metaed` change, check the build output, fix errors, repeat.
 
+## Documentation
+
+- PRDs (`docs/prd/`) hold requirements only, with no implementation or test
+  detail. ADRs (`docs/adr/`) hold architectural decisions and their
+  rationale, not test outcomes.
+- Test results (CI runs, manual checks) belong in PR comments and/or Jira.
+
 ## After editing
 
 Run the `review-model-pr` skill (`/review-model-pr`) to review your MetaEd
