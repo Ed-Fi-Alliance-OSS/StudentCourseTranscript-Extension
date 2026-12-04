@@ -259,9 +259,6 @@ exempt whenever those projects were built in CI. We could not fix those
 dependencies in a pinned upstream checkout. The product owner approved the
 exemption as an interim.
 
-**Status: Decided (2026-12-04). The text above is the original provisional
-decision, kept as the historical record; see the 2026-12-04 note below.**
-
 *Update 2026-12-03.* Ed-Fi-ODS `v7.3.2-patch1` raises `MessagePack` to 3.1.9,
 `Microsoft.OpenApi` to 2.7.5 and `Microsoft.OpenApi.Readers` to 1.6.30, and
 pins `System.Security.Cryptography.Pkcs` to 9.0.21 (a central version plus a
@@ -274,18 +271,22 @@ Removing it is the pending decision. The package list above was observed at
 *Decided 2026-12-04.* The hard-coded exemption was removed because run
 47223125142 at `v7.3.2-patch1` showed no NU1902/NU1903 warnings. The build
 script now takes an optional `-WarningsNotAsErrors` parameter (an array of
-warning codes, each matching `^[A-Za-z]+[0-9]+$`) that is empty by default, so
+warning codes, each matching `\A[A-Za-z]+[0-9]+\z`) that is empty by default, so
 CI treats every warning as an error. The parameter is meant for local triage
 of future dependency advisories; when used, it is passed to `dotnet build` as
 the same global property described above. The "Consequences" paragraph below
 describes the provisional state and no longer applies.
 
+**Status: Decided (2026-12-04). The text above is the original provisional
+decision, kept as the historical record; see the 2026-12-04 note below.**
+
 **Alternatives considered.**
 
 - No exemption (let the build fail): honest, but the check cannot pass while
-  the pinned ODS carries these advisories.
-- Narrow the exemption's scope (to named projects or packages): not done yet;
-  part of the open decision.
+  the pinned ODS carries these advisories. Chosen 2026-12-04, with an
+  optional triage parameter.
+- Narrow the exemption's scope (to named projects or packages): not pursued; the
+  exemption was removed.
 - Disable NuGet audit (`NuGetAudit=false`): quieter, but hides new advisories
   entirely, including in our own dependencies.
 - Override the vulnerable package versions: needs central-version overrides

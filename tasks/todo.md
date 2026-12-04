@@ -74,7 +74,7 @@ from the Ed-Fi feed (skip if already installed at that version); (3) run
 CodeGen with `-r <EdFiOdsPath> -e SQLServer --standardVersion 6.1.0
 --extensionVersion 1.0.0 --extensionPaths <project>`; (4) `dotnet build` the
 project with `-p:WarningsNotAsErrors=NU1902%3BNU1903` (interim, see SPEC Decisions and
-T8; define the flag once in the script). Use `Set-StrictMode`, `$ErrorActionPreference='Stop'`, and a
+T8; define the flag once in the script; superseded 2026-12-04 by T8: no flag, optional `-WarningsNotAsErrors` parameter). Use `Set-StrictMode`, `$ErrorActionPreference='Stop'`, and a
 `$LASTEXITCODE` check after every native call.
 
 **Acceptance criteria:**
@@ -214,11 +214,15 @@ decision). Do not rewrite docs to say 6.1.
 references fails with NU1903 (known high-severity advisories in `MessagePack`
 3.1.4 via `EdFi.Ods.Common` and `Microsoft.OpenApi.Readers` 1.6.28 via
 `EdFi.Ods.Api`), because those projects set `TreatWarningsAsErrors`. As an
-interim choice, the build passes `-p:WarningsNotAsErrors=NU1902%3BNU1903`. Before
+interim choice, the build passed `-p:WarningsNotAsErrors=NU1902%3BNU1903`. Before
 merging, decide whether to keep it, or switch to one of the alternatives:
 `-p:NuGetAudit=false`; overriding the two package versions in
 `Directory.Packages.props`; or moving the `Ed-Fi-ODS` pin to a release with
 patched versions (spec "Ask first").
+
+*Resolved 2026-12-04:* the pin moved to `v7.3.2-patch1`, the hard-coded
+exemption was removed, and the script has an optional `-WarningsNotAsErrors`
+parameter (empty by default) for local triage (ADR 0001, Decision 9).
 
 **Acceptance criteria:**
 
@@ -230,7 +234,7 @@ patched versions (spec "Ask first").
 **Verification:**
 
 - [ ] `ods-codegen-build` is green on PR #5 with the final choice
-- [ ] Manual check: `grep -rn NU190` shows only the approved usage
+- [x] Manual check: `grep -rn NU190` shows only the approved usage
 
 **Dependencies:** T3, T5. Must be done before Checkpoint C.
 

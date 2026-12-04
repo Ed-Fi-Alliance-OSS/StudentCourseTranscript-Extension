@@ -80,7 +80,7 @@ gap by running MetaEd, then ODS/API 7.3 CodeGen, then a compile of an
   from their project files at v7.3.2, not observed in CI).
 - **FR-8.** There is no exemption by default. The build script has an
   optional `-WarningsNotAsErrors` parameter (an array of warning codes, each
-  matching `^[A-Za-z]+[0-9]+$`, empty by default) for temporary local triage,
+  matching `\A[A-Za-z]+[0-9]+\z`, empty by default) for temporary local triage,
   for example of a new NuGet audit advisory in a dependency. When codes are
   given, the script logs them and passes
   `-p:WarningsNotAsErrors=<codes joined by %3B>` to `dotnet build`, as a
@@ -164,7 +164,7 @@ Runs are in
 
 | # | Criterion | Requirements | Verification |
 | --- | --- | --- | --- |
-| AC-1 | The check is green on the current model. | FR-1, FR-2, FR-4 | [Run 47032236606](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47032236606): final build 0 errors, only NU1902/NU1903 warnings. |
+| AC-1 | The check is green on the current model. | FR-1, FR-2, FR-4 | [Run 47032236606](https://github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript-Extension/actions/runs/47032236606): final build 0 errors, only NU1902/NU1903 warnings (at v7.3.2, before the exemption was removed; see FR-8). |
 | AC-2 | A broken model reference fails the MetaEd stage. | FR-3 | Negative test, run 47031659076 failed in `metaed-build`. |
 | AC-3 | A compiler warning fails the build. | FR-6, FR-7 | Negative test, run 47031797238 failed on warning CS0219. |
 | AC-4 | CodeGen and build failures exit non-zero. | FR-4, FR-17 | Run 47021440807: CodeGen exited 1 ("Unable to find version 6.2.0 model definitions"), which covers FR-4. Run 47024171829: `dotnet build` failed with a restore error (NU1100). FR-6 is covered only by AC-3 (CS0219 treated as an error). There is no dedicated compiler-error negative test. |

@@ -19,12 +19,13 @@
 
 .PARAMETER WarningsNotAsErrors
     Optional. Warning codes (for example NU1902) that should not fail the
-    build. For temporary triage only, such as a new NuGet audit advisory in a
-    dependency; do not commit a fix that relies on it. Each code is letters
-    followed by digits. Pass several as a comma-separated list (commas also work under
-    'pwsh -File'). The codes are
-    passed to 'dotnet build' as a global property, so they apply to every
-    project in the build graph, including the Ed-Fi-ODS references.
+    build. For temporary local triage only, such as a new NuGet audit
+    advisory in a dependency; never commit a change that depends on it.
+    Each code is letters followed by digits. Pass several as a
+    comma-separated list (commas also work under 'pwsh -File'). The codes
+    are passed to 'dotnet build' as a global property, so they apply to
+    restore and compile for every project in the build graph, including the
+    Ed-Fi-ODS references.
     Default: none, so every warning is an error. CI passes none.
     Example: -WarningsNotAsErrors NU1902,NU1903
 #>
@@ -82,10 +83,15 @@ $EdFiOdsPath  = Resolve-InputPath $EdFiOdsPath '../Ed-Fi-ODS'
 $MetaEdOutput = Resolve-InputPath $MetaEdOutput 'package/MetaEdOutput'
 
 # 'pwsh -File' passes 'A,B' as one string, so accept commas as separators too.
-$WarningsNotAsErrors = @($WarningsNotAsErrors | ForEach-Object { $_ -split ',' })
+# Trim entries and drop empty ones (so '', a trailing comma and 'A, B' work).
+$WarningsNotAsErrors = @($WarningsNotAsErrors |
+    ForEach-Object { $_ -split ',' } |
+    ForEach-Object { $_.Trim() } |
+    Where-Object { $_ })
 # Strict pattern: nothing else can be injected into the MSBuild argument.
 foreach ($code in $WarningsNotAsErrors) {
-    if ($code -cnotmatch '^[A-Za-z]+[0-9]+$') {
+    # \A and \z: '$' would also match before a trailing newline.
+    if ($code -notmatch '\A[A-Za-z]+[0-9]+\z') {
         throw "Invalid -WarningsNotAsErrors entry '$code'. Each entry must be a warning code such as NU1902 (letters followed by digits). Pass several as a comma-separated list."
     }
 }
@@ -125,6 +131,9 @@ if ($apiModels.Count -ne 1) {
 Write-Host "Repo root:    $RepoRoot"
 Write-Host "Ed-Fi-ODS:    $EdFiOdsPath"
 Write-Host "MetaEdOutput: $MetaEdOutput"
+if ($WarningsNotAsErrors.Count -gt 0) {
+    Write-Host "Exempt codes: $($WarningsNotAsErrors -join ', ') (triage only)"
+}
 
 # ---- Step 1: copy MetaEd output into the project --------------------------
 Write-Step 'Step 1/4: Copy MetaEd output into Versions/'
