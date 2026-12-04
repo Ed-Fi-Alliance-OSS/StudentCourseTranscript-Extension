@@ -233,7 +233,7 @@ parameter (empty by default) for local triage (ADR 0001, Decision 9).
 
 **Verification:**
 
-- [ ] `ods-codegen-build` is green on PR #5 with the final choice
+- [x] `ods-codegen-build` is green on PR #5 with the final choice (runs 47353409443, 47353917183: 0 warnings, 0 errors)
 - [x] Manual check: `grep -rn NU190` shows only the approved usage
 
 **Dependencies:** T3, T5. Must be done before Checkpoint C.
