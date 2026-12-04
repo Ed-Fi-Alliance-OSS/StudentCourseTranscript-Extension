@@ -34,3 +34,60 @@ jobs:
       - name: Run MetaEd Build
         run: npm start
 
+      - name: Upload MetaEd output
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MetaEdOutput
+          path: package/MetaEdOutput
+          if-no-files-found: error
+          retention-days: 7
+
+  ods-codegen-build:
+    name: Run ODS/API CodeGen and build the extension
+    needs: metaed-build
+    runs-on: ubuntu-latest
+    env:
+      ED_FI_ODS_SHA: b490b0a260bd671b4dfde943efa22764c45aa579 # Ed-Fi-ODS v7.3.2-patch1
+    steps:
+      - name: Checkout extension repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: StudentCourseTranscript-Extension
+
+      - name: Checkout Ed-Fi-ODS (sparse)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Ed-Fi-Alliance-OSS/Ed-Fi-ODS
+          ref: ${{ env.ED_FI_ODS_SHA }}
+          path: Ed-Fi-ODS
+          sparse-checkout: Application
+          sparse-checkout-cone-mode: true
+
+      - name: Download MetaEd output
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: MetaEdOutput
+          path: StudentCourseTranscript-Extension/package/MetaEdOutput
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      # The runner image also has SDK 11, which `dotnet` would pick. Pin 10 for
+      # this job with a global.json in the workspace root (the parent of both
+      # checkouts), so nothing is added to either repository.
+      - name: Pin .NET 10 SDK for this job
+        shell: bash
+        run: echo '{"sdk":{"version":"10.0.100","rollForward":"latestFeature"}}' > "$GITHUB_WORKSPACE/global.json"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('StudentCourseTranscript-Extension/Directory.Packages.props') }}-${{ env.ED_FI_ODS_SHA }}
+
+      - name: Run CodeGen and build the extension
+        shell: pwsh
+        working-directory: StudentCourseTranscript-Extension
+        run: ./eng/Invoke-ExtensionBuild.ps1

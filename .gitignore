@@ -3,3 +3,9 @@ npm-debug.log
 .idea/
 **/MetaEdOutput/*
 .claude/settings.local.json
+
+# .NET build output and generated extension artifacts
+Versions/
+bin/
+obj/
+.tools/
