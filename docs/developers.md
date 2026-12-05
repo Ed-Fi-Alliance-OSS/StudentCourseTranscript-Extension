@@ -20,17 +20,10 @@ is, see the [README](../README.md). For the CI design, see the
 - `eng/Invoke-ExtensionBuild.ps1`: runs CodeGen and the compile, in CI and
   locally.
 
-> **Data Standard version.** The extension targets Data Standard 6.2, but for
-> now the build uses the published 6.1 model, because ODS/API 7.3 has no 6.2.0
-> core model for CodeGen. See ADR 0001, Decision 2, for every file that holds
-> 6.1.
-
 ## Editing the model
 
 When editing in VS Code, open the `package` folder in a workspace along with
-the `Ed-Fi-Model` folder, checked out at branch `DS-6.2-ME-3.x`. That is the
-6.2 reference model for the editor; the command line build below uses the
-packaged 6.1 model for now.
+the `Ed-Fi-Model` folder, checked out at branch `DS-6.2-ME-3.x`.
 
 ## Building the model with MetaEd
 

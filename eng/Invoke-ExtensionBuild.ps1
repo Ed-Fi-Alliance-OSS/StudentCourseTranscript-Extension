@@ -33,7 +33,7 @@
 param(
     [string] $EdFiOdsPath,
     [string] $MetaEdOutput,
-    [string] $CodeGenVersion = '7.3.20183',
+    [string] $CodeGenVersion = '7.3.20424',
     [string[]] $WarningsNotAsErrors = @()
 )
 
@@ -43,7 +43,7 @@ $ErrorActionPreference = 'Stop'
 # ---- Constants (each defined once) ----------------------------------------
 $CodeGenPackage   = 'EdFi.Suite3.Ods.CodeGen'
 $CodeGenCommand   = 'EdFi.Ods.CodeGen'
-$StandardVersion  = '6.1.0'
+$StandardVersion  = '6.2.0'
 $ExtensionVersion = '1.0.0'
 $ExtensionName    = 'EdFiX'
 $ProjectName      = 'EdFi.Ods.Extensions.EdFiX'
