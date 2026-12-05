@@ -1,5 +1,7 @@
 # StudentCourseTranscript-Extension
 
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Ed-Fi-Alliance-OSS/StudentCourseTranscript)
+
 An Ed-Fi extension to Data Standard 6.2 that proposes a new transcript model,
 `StudentCourseTranscript`. It stores grades and transcripts for courses,
 including courses taken in multiple parts.
