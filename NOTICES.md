@@ -12,11 +12,12 @@ software is distributed in its original form without modification.
 
 The build also uses Ed-Fi Alliance software released under the Apache License,
 Version 2.0, the same license as this repository: the Ed-Fi Data Standard
-model (`@edfi/ed-fi-model-6.1`), MetaEd (`@edfi/metaed-console`), the Ed-Fi
+model (`@edfi/ed-fi-model-6.2`), MetaEd (`@edfi/metaed-console`), the Ed-Fi
 ODS/API (`Ed-Fi-ODS`) and ODS/API CodeGen (`EdFi.Suite3.Ods.CodeGen`).
 
 ## Autofac.Extensions.DependencyInjection
-https://autofac.org
+
+<https://autofac.org>
 
     The MIT License (MIT)
 
@@ -41,7 +42,8 @@ https://autofac.org
     SOFTWARE.
 
 ## cross-env
-https://github.com/kentcdodds/cross-env
+
+<https://github.com/kentcdodds/cross-env>
 
     The MIT License (MIT)
 
