@@ -168,8 +168,8 @@ generated extension, on every pull request.
 
 | Product | Constraint |
 | --- | --- |
-| Ed-Fi ODS/API | Version 7.3. The public Ed-Fi-ODS repository at release `v7.3.2-patch1` provides core model definitions for Data Standard 4.0.0, 5.2.0 and 6.1.0 only. |
-| CodeGen | `EdFi.Suite3.Ods.CodeGen` 7.3.20183, from the Ed-Fi Azure Artifacts feed. |
+| Ed-Fi ODS/API | Version 7.3. The public Ed-Fi-ODS repository at commit `7894f61f5025b6b66259223cc87edc208616cf10` provides core model definitions for Data Standard 4.0.0, 5.2.0 and 6.2.0 only. |
+| CodeGen | `EdFi.Suite3.Ods.CodeGen` 7.3.20424 (pre-release matching commit `7894f6`), from the Ed-Fi Azure Artifacts feed. |
 | .NET SDK | Version 10 or later (the extension targets .NET 10). |
 | MetaEd | Plugin tech version 7.3. |
 | PowerShell | Version 7. |
@@ -180,17 +180,8 @@ obtained and wired together is in
 
 ## 9. Interim decisions and open items
 
-### Data Standard 6.1 build target versus 6.2 goal
-
-The extension targets Data Standard 6.2. Ed-Fi-ODS `v7.3.2-patch1` ships no
-6.2.0 core model, so CodeGen cannot run against 6.2.0. As an interim measure
-the build uses the published 6.1 model, so the check validates the extension
-against 6.1, not 6.2. The product owner has stated the extension has no hard
-requirement for 6.2, so documentation continues to say 6.2. Revisit when an
-ODS/API release ships 6.2.0 (see ADR 0001, Decision 2).
+None
 
 ## 10. Future work
 
-- Move the build target to Data Standard 6.2 when an ODS/API release ships a
-  6.2.0 core model, and drop the interim 6.1 configuration.
-- Support ODS/API 8.x and DMS, which may need a different CodeGen path.
+None
