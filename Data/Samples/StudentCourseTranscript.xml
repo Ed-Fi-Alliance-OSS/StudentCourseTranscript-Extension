@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<InterchangeStudentCourseTranscript xmlns="http://ed-fi.org/6.2.0" xmlns:ann="http://ed-fi.org/annotation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ed-fi.org/6.2.0 ../Schemas/Bulk/Interchange-StudentCourseTranscript.xsd">
+    <StudentCourseTranscript>
+        <StudentAcademicRecordReference>
+            <StudentUniqueId>100000000</StudentUniqueId>
+            <SchoolId>255901</SchoolId>
+            <TermDescriptor>uri://ed-fi.org/TermDescriptor#2021-2022</TermDescriptor>
+        </StudentAcademicRecordReference>
+        <CourseTranscriptIdentifier>CT-100000000-255901-2021-2022</CourseTranscriptIdentifier>
+        <CourseAttemptResultDescriptor>uri://ed-fi.org/CourseAttemptResultDescriptor#Completed</CourseAttemptResultDescriptor>
+        <CourseReference>
+            <CourseCode>ENG101</CourseCode>
+            <EducationOrganizationId>255901</EducationOrganizationId>
+        </CourseReference>
+        <CourseSequenceDescriptor>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequenceDescriptor>
+        <EarnedCredits>3.0</EarnedCredits>
+        <SectionReference>
+            <ClassPeriodName>Period 1</ClassPeriodName>
+            <LocalCourseCode>ENG101-A</LocalCourseCode>
+            <SchoolId>255901</SchoolId>
+            <SessionName>Fall 2021</SessionName>
+        </SectionReference>
+        <AttemptedCredits>3.0</AttemptedCredits>
+    </StudentCourseTranscript>
+</InterchangeStudentCourseTranscript>
