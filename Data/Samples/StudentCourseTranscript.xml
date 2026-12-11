@@ -1,31 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<InterchangeStudentTranscript xmlns="http://ed-fi.org/6.2.0" xmlns:ann="http://ed-fi.org/annotation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ed-fi.org/6.2.0 ../Schemas/Bulk/Interchange-StudentCourseTranscript.xsd">
+<InterchangeStudentTranscript xmlns="http://ed-fi.org/6.2.0" xmlns:ann="http://ed-fi.org/annotation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ed-fi.org/6.2.0 ../Schemas/Bulk/EXTENSION-Interchange-StudentTranscript-Extension.xsd">
     <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>CT-100000000-255901-2021-2022</CourseTranscriptIdentifier>
         <StudentAcademicRecordReference>
             <StudentAcademicRecordIdentity>
-                <StudentUniqueId>100000000</StudentUniqueId>
-                <SchoolId>255901</SchoolId>
-                <Term>uri://ed-fi.org/TermDescriptor#2021-2022</Term>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>100000000</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Fall Semester</Term>
             </StudentAcademicRecordIdentity>
         </StudentAcademicRecordReference>
-        <CourseTranscriptIdentifier>CT-100000000-255901-2021-2022</CourseTranscriptIdentifier>
-        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Completed</CourseAttemptResult>
         <CourseReference>
             <CourseIdentity>
                 <CourseCode>ENG101</CourseCode>
                 <EducationOrganizationId>255901</EducationOrganizationId>
             </CourseIdentity>
         </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Fail</CourseAttemptResult>
         <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
-        <EarnedCredits>3.0</EarnedCredits>
+        <EarnedCredits>
+            <Credits>0.000</Credits>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#Science</AcademicSubject>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+        </AttemptedCredits>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <FinalLetterGradeEarned>F</FinalLetterGradeEarned>
+        <FinalNumericGradeEarned>35.00</FinalNumericGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
         <SectionReference>
             <SectionIdentity>
-                <ClassPeriodName>Period 1</ClassPeriodName>
-                <LocalCourseCode>ENG101-A</LocalCourseCode>
-                <SchoolId>255901</SchoolId>
-                <SessionName>Fall 2021</SessionName>
+                <SectionIdentifier>25590100104Trad222BIO12011</SectionIdentifier>
+                <CourseOfferingReference>
+                    <CourseOfferingIdentity>
+                        <LocalCourseCode>BIO</LocalCourseCode>
+                        <SchoolReference>
+                            <SchoolIdentity>
+                                <SchoolId>255901001</SchoolId>
+                            </SchoolIdentity>
+                        </SchoolReference>
+                        <SessionReference>
+                            <SessionIdentity>
+                                <SessionName>2021-2022 Fall Semester</SessionName>
+                                <SchoolYear>2021-2022</SchoolYear>
+                                <SchoolReference>
+                                    <SchoolIdentity>
+                                        <SchoolId>255901001</SchoolId>
+                                    </SchoolIdentity>
+                                </SchoolReference>
+                            </SessionIdentity>
+                        </SessionReference>
+                    </CourseOfferingIdentity>
+                </CourseOfferingReference>
             </SectionIdentity>
         </SectionReference>
-        <AttemptedCredits>3.0</AttemptedCredits>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
 </InterchangeStudentTranscript>
