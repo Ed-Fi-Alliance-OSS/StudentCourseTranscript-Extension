@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://ed-fi.org/6.2.0" xmlns:ann="http://ed-fi.org/annotation" targetNamespace="http://ed-fi.org/6.2.0" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:include schemaLocation="Ed-Fi-Core.xsd" />
+  <xs:annotation>
+    <xs:documentation>===== Ed-Fi 6.2.0 Extensions =====</xs:documentation>
+  </xs:annotation>
+  <xs:annotation>
+    <xs:documentation>===== Domain Entities =====</xs:documentation>
+  </xs:annotation>
+  <xs:complexType name="EXTENSION-StudentCourseTranscript">
+    <xs:annotation>
+      <xs:documentation>This entity is record of a student's performance in a course, or in one part of a multi-part course, at the end of a term or school year.it is the proposed transcript model for historical and current-year records alike, and runs parallel to CourseTranscript until implementations migrate</xs:documentation>
+      <xs:appinfo>
+        <ann:TypeGroup>Domain Entity</ann:TypeGroup>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="ComplexObjectType">
+        <xs:sequence>
+          <xs:element name="CourseTranscriptIdentifier" type="EXTENSION-CourseTranscriptIdentifier">
+            <xs:annotation>
+              <xs:documentation>A surrogate identifier for the course transcript record, generated and maintained by the source SIS. It must remain stable across submissions.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="StudentAcademicRecordReference" type="StudentAcademicRecordReferenceType">
+            <xs:annotation>
+              <xs:documentation>The student academic record for the school, school year and term in which the course was taken.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="CourseReference" type="CourseReferenceType">
+            <xs:annotation>
+              <xs:documentation>The course the student took.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="CourseAttemptResult" type="CourseAttemptResultDescriptorReferenceType">
+            <xs:annotation>
+              <xs:documentation>The result from the student's attempt to take the course (e.g., Pass, Fail, Incomplete, Withdrawn).</xs:documentation>
+              <xs:appinfo>
+                <ann:Descriptor>CourseAttemptResultDescriptor</ann:Descriptor>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="CourseSequence" type="EXTENSION-CourseSequenceDescriptorReferenceType">
+            <xs:annotation>
+              <xs:documentation>Which part of a multi-part course this record represents.</xs:documentation>
+              <xs:appinfo>
+                <ann:Descriptor>EXTENSION-CourseSequenceDescriptor</ann:Descriptor>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="EarnedCredits" type="Credits">
+            <xs:annotation>
+              <xs:documentation>The number of credits the student earned in the course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="AcademicSubject" type="AcademicSubjectDescriptorReferenceType" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>The academic subjects associated with the record.</xs:documentation>
+              <xs:appinfo>
+                <ann:Descriptor>AcademicSubjectDescriptor</ann:Descriptor>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="AlternativeCourseIdentificationCode" type="CourseIdentificationCode" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>An alternate code that identifies the course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="AlternativeCourseTitle" type="CourseTitle" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The descriptive name given to the course, if different from the CourseTitle.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="AttemptedCredits" type="Credits" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The number of credits the student attempted in the course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="CourseRepeatCode" type="CourseRepeatCodeDescriptorReferenceType" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>Indicates that the course has been repeated and how the repeat is computed in the student's grade average.</xs:documentation>
+              <xs:appinfo>
+                <ann:Descriptor>CourseRepeatCodeDescriptor</ann:Descriptor>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="CourseTitle" type="CourseTitle" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The descriptive name given to the course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="CreditCategory" type="CreditCategoryDescriptorReferenceType" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>Categorizations of the credits awarded, used to sum credits toward graduation plans or other benchmarks.</xs:documentation>
+              <xs:appinfo>
+                <ann:Descriptor>CreditCategoryDescriptor</ann:Descriptor>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="EarnedAdditionalCredits" type="AdditionalCredits" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>Additional credit types and amounts earned.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="ExternalEducationOrganizationReference" type="EducationOrganizationReferenceType" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The external education organization where the student took the course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="ExternalEducationOrganizationNameOfInstitution" type="NameOfInstitution" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>Name of the external institution where the student took the course; used only when the external education organization reference is not available.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="FinalLetterGradeEarned" type="GradeEarned" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The final letter grade earned by the student in the course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="FinalNumericGradeEarned" type="NumericGrade" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The final numeric grade earned by the student in the course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="MethodCreditEarned" type="MethodCreditEarnedDescriptorReferenceType" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The method by which the credits were earned (e.g., classroom, examination, transfer).</xs:documentation>
+              <xs:appinfo>
+                <ann:Descriptor>MethodCreditEarnedDescriptor</ann:Descriptor>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="PartialCourseTranscriptAwards" type="PartialCourseTranscriptAwards" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>A collection of partial credits and/or grades a student earned against the course over the session, used when awards of credit are incremental.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="SectionReference" type="SectionReferenceType" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The section in which the student took the course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="WhenTakenGradeLevel" type="GradeLevelDescriptorReferenceType" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The student's grade level at the time the course was taken.</xs:documentation>
+              <xs:appinfo>
+                <ann:Descriptor>GradeLevelDescriptor</ann:Descriptor>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>===== Descriptors =====</xs:documentation>
+  </xs:annotation>
+  <xs:complexType name="EXTENSION-CourseSequenceDescriptor">
+    <xs:annotation>
+      <xs:documentation>The sequence in which the course is taken by the student.  It identifies which part of a multi-part course a record represents</xs:documentation>
+      <xs:appinfo>
+        <ann:TypeGroup>Descriptor</ann:TypeGroup>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="DescriptorType" />
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>===== Associations =====</xs:documentation>
+  </xs:annotation>
+  <xs:annotation>
+    <xs:documentation>===== Extended Reference Types =====</xs:documentation>
+  </xs:annotation>
+  <xs:complexType name="EXTENSION-StudentCourseTranscriptIdentityType">
+    <xs:annotation>
+      <xs:documentation>Identity of a StudentCourseTranscript.</xs:documentation>
+      <xs:appinfo>
+        <ann:TypeGroup>Identity</ann:TypeGroup>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="CourseTranscriptIdentifier" type="EXTENSION-CourseTranscriptIdentifier">
+        <xs:annotation>
+          <xs:documentation>A surrogate identifier for the course transcript record, generated and maintained by the source SIS. It must remain stable across submissions.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StudentAcademicRecordReference" type="StudentAcademicRecordReferenceType">
+        <xs:annotation>
+          <xs:documentation>The student academic record for the school, school year and term in which the course was taken.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="EXTENSION-StudentCourseTranscriptReferenceType">
+    <xs:annotation>
+      <xs:documentation>Provides alternative references for a StudentCourseTranscript. Use XML IDREF to reference a record that is included in the interchange. Use the identity type to look up a record that was loaded previously.</xs:documentation>
+      <xs:appinfo>
+        <ann:TypeGroup>Extended Reference</ann:TypeGroup>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="ReferenceType">
+        <xs:sequence>
+          <xs:element name="StudentCourseTranscriptIdentity" type="EXTENSION-StudentCourseTranscriptIdentityType" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>Identity of a StudentCourseTranscript.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>===== Extended Descriptor Reference Types =====</xs:documentation>
+  </xs:annotation>
+  <xs:simpleType name="EXTENSION-CourseSequenceDescriptorReferenceType">
+    <xs:annotation>
+      <xs:documentation>The sequence in which the course is taken by the student.  It identifies which part of a multi-part course a record represents</xs:documentation>
+      <xs:appinfo>
+        <ann:TypeGroup>Extended Descriptor Reference</ann:TypeGroup>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="DescriptorReferenceType" />
+  </xs:simpleType>
+  <xs:annotation>
+    <xs:documentation>===== Common Types =====</xs:documentation>
+  </xs:annotation>
+  <xs:annotation>
+    <xs:documentation>===== Enumerations and Enumerated Collections =====</xs:documentation>
+  </xs:annotation>
+  <xs:annotation>
+    <xs:documentation>===== String Simple Types =====</xs:documentation>
+  </xs:annotation>
+  <xs:simpleType name="EXTENSION-CourseTranscriptIdentifier">
+    <xs:annotation>
+      <xs:documentation>A surrogate identifier for the course transcript record, generated and maintained by the source SIS. It must remain stable across submissions.</xs:documentation>
+      <xs:appinfo>
+        <ann:TypeGroup>Simple</ann:TypeGroup>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="64" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:annotation>
+    <xs:documentation>===== Numeric Simple Types =====</xs:documentation>
+  </xs:annotation>
+</xs:schema>
