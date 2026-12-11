@@ -47,7 +47,7 @@ jobs:
     needs: metaed-build
     runs-on: ubuntu-latest
     env:
-      ED_FI_ODS_SHA: 7894f61f5025b6b66259223cc87edc208616cf10 # after bringing DS 6.2.0 into `main`
+      ED_FI_ODS_SHA: dab0d9b6d05e53759351344e131a553ede2590ca # after fixing a Newtonsoft.Json vulnerability
     steps:
       - name: Checkout extension repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
