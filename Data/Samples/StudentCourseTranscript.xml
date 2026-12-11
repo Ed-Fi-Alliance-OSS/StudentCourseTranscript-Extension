@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <InterchangeStudentTranscript xmlns="http://ed-fi.org/6.2.0" xmlns:ann="http://ed-fi.org/annotation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ed-fi.org/6.2.0 ../Schemas/Bulk/EXTENSION-Interchange-StudentTranscript-Extension.xsd">
     <StudentCourseTranscript>
-        <CourseTranscriptIdentifier>CT-100000000-255901-2021-2022</CourseTranscriptIdentifier>
+        <CourseTranscriptIdentifier>001BIO04Q1</CourseTranscriptIdentifier>
         <StudentAcademicRecordReference>
             <StudentAcademicRecordIdentity>
                 <StudentReference>
                     <StudentIdentity>
-                        <StudentUniqueId>100000000</StudentUniqueId>
+                        <StudentUniqueId>605447</StudentUniqueId>
                     </StudentIdentity>
                 </StudentReference>
                 <EducationOrganizationReference>
                     <EducationOrganizationIdentity>
-                        <EducationOrganizationId>255901</EducationOrganizationId>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
                     </EducationOrganizationIdentity>
                 </EducationOrganizationReference>
                 <SchoolYear>2021-2022</SchoolYear>
@@ -20,10 +20,10 @@
         </StudentAcademicRecordReference>
         <CourseReference>
             <CourseIdentity>
-                <CourseCode>ENG101</CourseCode>
+                <CourseCode>BIO</CourseCode>
                 <EducationOrganizationReference>
                     <EducationOrganizationIdentity>
-                        <EducationOrganizationId>255901</EducationOrganizationId>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
                     </EducationOrganizationIdentity>
                 </EducationOrganizationReference>
             </CourseIdentity>
