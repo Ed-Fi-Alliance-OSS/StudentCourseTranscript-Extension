@@ -9,3 +9,5 @@ Versions/
 bin/
 obj/
 .tools/
+package/.DS_Store
+.DS_Store

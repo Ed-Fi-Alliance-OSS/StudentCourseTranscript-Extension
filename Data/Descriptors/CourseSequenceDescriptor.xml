@@ -12,3 +12,4 @@
         <Description>The second part of a multi-part course. Used when multiple parts of the same course may be taken within the same academic term, for example the same semester, quarter, or other term.</Description>
         <Namespace>uri://ed-fi.org/CourseSequenceDescriptor</Namespace>
     </CourseSequenceDescriptor>
+</InterchangeDescriptor>
