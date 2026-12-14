@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<InterchangeDescriptors xmlns="http://ed-fi.org/6.2.0" xmlns:ann="http://ed-fi.org/annotation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ed-fi.org/6.2.0 ../Schemas/Bulk/Interchange-Descriptors.xsd">
+    <CourseSequenceDescriptor>
+        <CodeValue>Part 1</CodeValue>
+        <ShortDescription>First part of a multi-part course</ShortDescription>
+        <Description>The first part of a multi-part course. Used when multiple parts of the same course may be taken within the same academic term, for example the same semester, quarter, or other term.</Description>
+        <Namespace>uri://ed-fi.org/CourseSequenceDescriptor</Namespace>
+    </CourseSequenceDescriptor>
+    <CourseSequenceDescriptor>
+        <CodeValue>Part 2</CodeValue>
+        <ShortDescription>Second part of a multi-part course</ShortDescription>
+        <Description>The second part of a multi-part course. Used when multiple parts of the same course may be taken within the same academic term, for example the same semester, quarter, or other term.</Description>
+        <Namespace>uri://ed-fi.org/CourseSequenceDescriptor</Namespace>
+    </CourseSequenceDescriptor>
+</InterchangeDescriptors>
