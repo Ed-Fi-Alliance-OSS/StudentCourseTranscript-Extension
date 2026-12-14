@@ -417,4 +417,775 @@
         </SectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
+    <!-- DATASTD-2734: Minimal payload: required elements only. No section, grades or other optional elements; the API must accept the record and return nulls/empty collections for everything else. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>1000101</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605225</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>ENG-3</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.500</Credits>
+        </EarnedCredits>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Multi-part course split across terms, Part 1 of 2: English III Part 1 in the Fall Semester. Part 2 is in the next record under a different StudentAcademicRecord (Spring). -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>1000201</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605229</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Fall Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>ENG-3</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.500</Credits>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#English Language Arts</AcademicSubject>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+        </AttemptedCredits>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <FinalLetterGradeEarned>A</FinalLetterGradeEarned>
+        <FinalNumericGradeEarned>92.00</FinalNumericGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
+        <SectionReference>
+            <SectionIdentity>
+                <SectionIdentifier>25590100101Trad121ENG312011</SectionIdentifier>
+                <CourseOfferingReference>
+                    <CourseOfferingIdentity>
+                        <LocalCourseCode>ENG-3</LocalCourseCode>
+                        <SchoolReference>
+                            <SchoolIdentity>
+                                <SchoolId>255901001</SchoolId>
+                            </SchoolIdentity>
+                        </SchoolReference>
+                        <SessionReference>
+                            <SessionIdentity>
+                                <SessionName>2021-2022 Fall Semester</SessionName>
+                                <SchoolYear>2021-2022</SchoolYear>
+                                <SchoolReference>
+                                    <SchoolIdentity>
+                                        <SchoolId>255901001</SchoolId>
+                                    </SchoolIdentity>
+                                </SchoolReference>
+                            </SessionIdentity>
+                        </SessionReference>
+                    </CourseOfferingIdentity>
+                </CourseOfferingReference>
+            </SectionIdentity>
+        </SectionReference>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Eleventh grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Multi-part course split across terms, Part 2 of 2: same student and course, Spring Semester section. Its identity is unique because both the identifier and the StudentAcademicRecord term differ. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>1000202</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605229</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>ENG-3</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 2</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.500</Credits>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#English Language Arts</AcademicSubject>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+        </AttemptedCredits>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <FinalLetterGradeEarned>B</FinalLetterGradeEarned>
+        <FinalNumericGradeEarned>86.00</FinalNumericGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
+        <SectionReference>
+            <SectionIdentity>
+                <SectionIdentifier>25590100101Trad121ENG322011</SectionIdentifier>
+                <CourseOfferingReference>
+                    <CourseOfferingIdentity>
+                        <LocalCourseCode>ENG-3</LocalCourseCode>
+                        <SchoolReference>
+                            <SchoolIdentity>
+                                <SchoolId>255901001</SchoolId>
+                            </SchoolIdentity>
+                        </SchoolReference>
+                        <SessionReference>
+                            <SessionIdentity>
+                                <SessionName>2021-2022 Spring Semester</SessionName>
+                                <SchoolYear>2021-2022</SchoolYear>
+                                <SchoolReference>
+                                    <SchoolIdentity>
+                                        <SchoolId>255901001</SchoolId>
+                                    </SchoolIdentity>
+                                </SchoolReference>
+                            </SessionIdentity>
+                        </SessionReference>
+                    </CourseOfferingIdentity>
+                </CourseOfferingReference>
+            </SectionIdentity>
+        </SectionReference>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Eleventh grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Fully populated record: every optional scalar that applies to an in-district course, and each collection with two or more items (AcademicSubject, AlternativeCourseIdentificationCode, CreditCategory, PartialCourseTranscriptAwards). Credits carry CreditType and CreditConversion. The partial awards sum to EarnedCredits. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>1000301</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605240</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>ENG-3</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.500</Credits>
+            <CreditType>uri://ed-fi.org/CreditTypeDescriptor#Carnegie unit</CreditType>
+            <CreditConversion>1.00</CreditConversion>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#English Language Arts</AcademicSubject>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#Writing</AcademicSubject>
+        <AlternativeCourseIdentificationCode>
+            <IdentificationCode>03003</IdentificationCode>
+            <CourseIdentificationSystem>uri://ed-fi.org/CourseIdentificationSystemDescriptor#SCED course code</CourseIdentificationSystem>
+        </AlternativeCourseIdentificationCode>
+        <AlternativeCourseIdentificationCode>
+            <IdentificationCode>03230100</IdentificationCode>
+            <CourseIdentificationSystem>uri://ed-fi.org/CourseIdentificationSystemDescriptor#State course code</CourseIdentificationSystem>
+            <AssigningOrganizationIdentificationCode>255901</AssigningOrganizationIdentificationCode>
+            <CourseCatalogURL>http://www.GBISD.edu/coursecatalog</CourseCatalogURL>
+        </AlternativeCourseIdentificationCode>
+        <AlternativeCourseTitle>English III Honors</AlternativeCourseTitle>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+            <CreditType>uri://ed-fi.org/CreditTypeDescriptor#Carnegie unit</CreditType>
+            <CreditConversion>1.00</CreditConversion>
+        </AttemptedCredits>
+        <CourseTitle>English III</CourseTitle>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#Honors</CreditCategory>
+        <FinalLetterGradeEarned>A-</FinalLetterGradeEarned>
+        <FinalNumericGradeEarned>91.50</FinalNumericGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
+        <PartialCourseTranscriptAwards>
+            <AwardDate>2022-03-11</AwardDate>
+            <EarnedCredits>0.250</EarnedCredits>
+            <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
+            <LetterGradeEarned>A</LetterGradeEarned>
+            <NumericGradeEarned>93</NumericGradeEarned>
+        </PartialCourseTranscriptAwards>
+        <PartialCourseTranscriptAwards>
+            <AwardDate>2022-05-27</AwardDate>
+            <EarnedCredits>0.250</EarnedCredits>
+            <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
+            <LetterGradeEarned>B+</LetterGradeEarned>
+            <NumericGradeEarned>90</NumericGradeEarned>
+        </PartialCourseTranscriptAwards>
+        <SectionReference>
+            <SectionIdentity>
+                <SectionIdentifier>25590100102Trad121ENG322011</SectionIdentifier>
+                <CourseOfferingReference>
+                    <CourseOfferingIdentity>
+                        <LocalCourseCode>ENG-3</LocalCourseCode>
+                        <SchoolReference>
+                            <SchoolIdentity>
+                                <SchoolId>255901001</SchoolId>
+                            </SchoolIdentity>
+                        </SchoolReference>
+                        <SessionReference>
+                            <SessionIdentity>
+                                <SessionName>2021-2022 Spring Semester</SessionName>
+                                <SchoolYear>2021-2022</SchoolYear>
+                                <SchoolReference>
+                                    <SchoolIdentity>
+                                        <SchoolId>255901001</SchoolId>
+                                    </SchoolIdentity>
+                                </SchoolReference>
+                            </SessionIdentity>
+                        </SessionReference>
+                    </CourseOfferingIdentity>
+                </CourseOfferingReference>
+            </SectionIdentity>
+        </SectionReference>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Eleventh grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Course repeat: student 605391 failed BIO Part 1 in the Fall (identifier 001BIO04Q1 above) and retakes it in the Spring. CourseRepeatCode marks this attempt as the one counted in the grade average. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>001BIO04Q3</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605391</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>BIO</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.500</Credits>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#Science</AcademicSubject>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+        </AttemptedCredits>
+        <CourseRepeatCode>uri://ed-fi.org/CourseRepeatCodeDescriptor#Replacement Counted</CourseRepeatCode>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <FinalLetterGradeEarned>C</FinalLetterGradeEarned>
+        <FinalNumericGradeEarned>74.00</FinalNumericGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Credit recovery</MethodCreditEarned>
+        <SectionReference>
+            <SectionIdentity>
+                <SectionIdentifier>25590100104Trad222BIO22011</SectionIdentifier>
+                <CourseOfferingReference>
+                    <CourseOfferingIdentity>
+                        <LocalCourseCode>BIO</LocalCourseCode>
+                        <SchoolReference>
+                            <SchoolIdentity>
+                                <SchoolId>255901001</SchoolId>
+                            </SchoolIdentity>
+                        </SchoolReference>
+                        <SessionReference>
+                            <SessionIdentity>
+                                <SessionName>2021-2022 Spring Semester</SessionName>
+                                <SchoolYear>2021-2022</SchoolYear>
+                                <SchoolReference>
+                                    <SchoolIdentity>
+                                        <SchoolId>255901001</SchoolId>
+                                    </SchoolIdentity>
+                                </SchoolReference>
+                            </SessionIdentity>
+                        </SessionReference>
+                    </CourseOfferingIdentity>
+                </CourseOfferingReference>
+            </SectionIdentity>
+        </SectionReference>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Transfer credit with an external education organization reference: a dual-credit government course taken at a postsecondary institution that exists in the ODS (The University of Texas at Austin, 6000203). No section. The local course is the equivalent course; the university's own code and title are in the alternative elements. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>1000401</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605235</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>GOVT</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.500</Credits>
+            <CreditType>uri://ed-fi.org/CreditTypeDescriptor#Carnegie unit</CreditType>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#Social Sciences and History</AcademicSubject>
+        <AlternativeCourseIdentificationCode>
+            <IdentificationCode>GOV 310L</IdentificationCode>
+            <CourseIdentificationSystem>uri://ed-fi.org/CourseIdentificationSystemDescriptor#University course code</CourseIdentificationSystem>
+            <AssigningOrganizationIdentificationCode>6000203</AssigningOrganizationIdentificationCode>
+        </AlternativeCourseIdentificationCode>
+        <AlternativeCourseTitle>GOV 310L American Government</AlternativeCourseTitle>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+            <CreditType>uri://ed-fi.org/CreditTypeDescriptor#Carnegie unit</CreditType>
+        </AttemptedCredits>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#Dual Credit</CreditCategory>
+        <EarnedAdditionalCredits>
+            <Credits>3.000</Credits>
+            <AdditionalCreditType>uri://ed-fi.org/AdditionalCreditTypeDescriptor#Dual credit</AdditionalCreditType>
+        </EarnedAdditionalCredits>
+        <ExternalEducationOrganizationReference>
+            <EducationOrganizationIdentity>
+                <EducationOrganizationId>6000203</EducationOrganizationId>
+            </EducationOrganizationIdentity>
+        </ExternalEducationOrganizationReference>
+        <FinalLetterGradeEarned>B+</FinalLetterGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Transfer credit</MethodCreditEarned>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Twelfth grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Transfer credit with the external institution by name only (no ODS reference available), for an out-of-state transfer. No section and no numeric grade: the sending school reported a letter grade only. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>1000501</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605241</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>WGEO</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.500</Credits>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#Social Studies</AcademicSubject>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+        </AttemptedCredits>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <ExternalEducationOrganizationNameOfInstitution>Lakeshore Preparatory Academy (out of state)</ExternalEducationOrganizationNameOfInstitution>
+        <FinalLetterGradeEarned>B</FinalLetterGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Transfer credit</MethodCreditEarned>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Incomplete attempt: Part 2 of BIO for student 605447 (Part 1 is the Fall record at the top of this file). No credit earned yet and no numeric grade; the letter grade is a placeholder. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>001BIO04Q3</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605447</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>BIO</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Incomplete</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 2</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.000</Credits>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#Science</AcademicSubject>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+        </AttemptedCredits>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <FinalLetterGradeEarned>I</FinalLetterGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
+        <SectionReference>
+            <SectionIdentity>
+                <SectionIdentifier>25590100104Trad222BIO22011</SectionIdentifier>
+                <CourseOfferingReference>
+                    <CourseOfferingIdentity>
+                        <LocalCourseCode>BIO</LocalCourseCode>
+                        <SchoolReference>
+                            <SchoolIdentity>
+                                <SchoolId>255901001</SchoolId>
+                            </SchoolIdentity>
+                        </SchoolReference>
+                        <SessionReference>
+                            <SessionIdentity>
+                                <SessionName>2021-2022 Spring Semester</SessionName>
+                                <SchoolYear>2021-2022</SchoolYear>
+                                <SchoolReference>
+                                    <SchoolIdentity>
+                                        <SchoolId>255901001</SchoolId>
+                                    </SchoolIdentity>
+                                </SchoolReference>
+                            </SessionIdentity>
+                        </SessionReference>
+                    </CourseOfferingIdentity>
+                </CourseOfferingReference>
+            </SectionIdentity>
+        </SectionReference>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Withdrawn attempt: the student withdrew from the section mid-term. Zero earned credits against attempted credits, withdrawal letter grade, no numeric grade. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>1000601</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605245</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>ENG-3</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Withdrawn</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.000</Credits>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#English Language Arts</AcademicSubject>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+        </AttemptedCredits>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <FinalLetterGradeEarned>W</FinalLetterGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
+        <SectionReference>
+            <SectionIdentity>
+                <SectionIdentifier>25590100103Trad121ENG322011</SectionIdentifier>
+                <CourseOfferingReference>
+                    <CourseOfferingIdentity>
+                        <LocalCourseCode>ENG-3</LocalCourseCode>
+                        <SchoolReference>
+                            <SchoolIdentity>
+                                <SchoolId>255901001</SchoolId>
+                            </SchoolIdentity>
+                        </SchoolReference>
+                        <SessionReference>
+                            <SessionIdentity>
+                                <SessionName>2021-2022 Spring Semester</SessionName>
+                                <SchoolYear>2021-2022</SchoolYear>
+                                <SchoolReference>
+                                    <SchoolIdentity>
+                                        <SchoolId>255901001</SchoolId>
+                                    </SchoolIdentity>
+                                </SchoolReference>
+                            </SessionIdentity>
+                        </SessionReference>
+                    </CourseOfferingIdentity>
+                </CourseOfferingReference>
+            </SectionIdentity>
+        </SectionReference>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Eleventh grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Credit by examination: credit awarded for passing an exam, with no section enrolment and no attempted credits. Pass/fail letter grade only. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>1000701</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605255</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>SPAN-2</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>1.000</Credits>
+            <CreditType>uri://ed-fi.org/CreditTypeDescriptor#Carnegie unit</CreditType>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#Foreign Language and Literature</AcademicSubject>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <FinalLetterGradeEarned>P</FinalLetterGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Credit by examination</MethodCreditEarned>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Tenth grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Identifier boundary: CourseTranscriptIdentifier at exactly the 64-character maximum, using '.', '-' and '_' separators that a client must URL-encode safely in query strings. Numeric grade uses both decimal places. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>GBISD.255901001-2021-2022-SPRING_ENG-2_SEC04_605261-PART1-000001</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605261</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>ENG-2</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901001</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>0.500</Credits>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#English Language Arts</AcademicSubject>
+        <AttemptedCredits>
+            <Credits>0.500</Credits>
+        </AttemptedCredits>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <FinalLetterGradeEarned>B+</FinalLetterGradeEarned>
+        <FinalNumericGradeEarned>89.75</FinalNumericGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
+        <SectionReference>
+            <SectionIdentity>
+                <SectionIdentifier>25590100104Trad120ENG222011</SectionIdentifier>
+                <CourseOfferingReference>
+                    <CourseOfferingIdentity>
+                        <LocalCourseCode>ENG-2</LocalCourseCode>
+                        <SchoolReference>
+                            <SchoolIdentity>
+                                <SchoolId>255901001</SchoolId>
+                            </SchoolIdentity>
+                        </SchoolReference>
+                        <SessionReference>
+                            <SessionIdentity>
+                                <SessionName>2021-2022 Spring Semester</SessionName>
+                                <SchoolYear>2021-2022</SchoolYear>
+                                <SchoolReference>
+                                    <SchoolIdentity>
+                                        <SchoolId>255901001</SchoolId>
+                                    </SchoolIdentity>
+                                </SchoolReference>
+                            </SessionIdentity>
+                        </SessionReference>
+                    </CourseOfferingIdentity>
+                </CourseOfferingReference>
+            </SectionIdentity>
+        </SectionReference>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Tenth grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
+    <!-- DATASTD-2734: Another school: a middle-school record (Grand Bend Middle School, 255901044), so EdOrg-based authorization can be tested with records from more than one school. -->
+    <StudentCourseTranscript>
+        <CourseTranscriptIdentifier>1000801</CourseTranscriptIdentifier>
+        <StudentAcademicRecordReference>
+            <StudentAcademicRecordIdentity>
+                <StudentReference>
+                    <StudentIdentity>
+                        <StudentUniqueId>605232</StudentUniqueId>
+                    </StudentIdentity>
+                </StudentReference>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901044</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+                <SchoolYear>2021-2022</SchoolYear>
+                <Term>uri://ed-fi.org/TermDescriptor#Spring Semester</Term>
+            </StudentAcademicRecordIdentity>
+        </StudentAcademicRecordReference>
+        <CourseReference>
+            <CourseIdentity>
+                <CourseCode>MATH-06</CourseCode>
+                <EducationOrganizationReference>
+                    <EducationOrganizationIdentity>
+                        <EducationOrganizationId>255901044</EducationOrganizationId>
+                    </EducationOrganizationIdentity>
+                </EducationOrganizationReference>
+            </CourseIdentity>
+        </CourseReference>
+        <CourseAttemptResult>uri://ed-fi.org/CourseAttemptResultDescriptor#Pass</CourseAttemptResult>
+        <CourseSequence>uri://ed-fi.org/CourseSequenceDescriptor#Part 1</CourseSequence>
+        <EarnedCredits>
+            <Credits>1.000</Credits>
+        </EarnedCredits>
+        <AcademicSubject>uri://ed-fi.org/AcademicSubjectDescriptor#Mathematics</AcademicSubject>
+        <AttemptedCredits>
+            <Credits>1.000</Credits>
+        </AttemptedCredits>
+        <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
+        <FinalLetterGradeEarned>B</FinalLetterGradeEarned>
+        <FinalNumericGradeEarned>84.00</FinalNumericGradeEarned>
+        <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
+        <SectionReference>
+            <SectionIdentity>
+                <SectionIdentifier>25590104402Trad210MATH0622011</SectionIdentifier>
+                <CourseOfferingReference>
+                    <CourseOfferingIdentity>
+                        <LocalCourseCode>MATH-06</LocalCourseCode>
+                        <SchoolReference>
+                            <SchoolIdentity>
+                                <SchoolId>255901044</SchoolId>
+                            </SchoolIdentity>
+                        </SchoolReference>
+                        <SessionReference>
+                            <SessionIdentity>
+                                <SessionName>2021-2022 Spring Semester</SessionName>
+                                <SchoolYear>2021-2022</SchoolYear>
+                                <SchoolReference>
+                                    <SchoolIdentity>
+                                        <SchoolId>255901044</SchoolId>
+                                    </SchoolIdentity>
+                                </SchoolReference>
+                            </SessionIdentity>
+                        </SessionReference>
+                    </CourseOfferingIdentity>
+                </CourseOfferingReference>
+            </SectionIdentity>
+        </SectionReference>
+        <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Sixth grade</WhenTakenGradeLevel>
+    </StudentCourseTranscript>
 </InterchangeStudentTranscript>
