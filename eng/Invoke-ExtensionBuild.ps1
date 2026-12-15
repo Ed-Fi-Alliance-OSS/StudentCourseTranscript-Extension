@@ -163,13 +163,17 @@ foreach ($key in $Targets.Keys) {
 
 # Hand-authored artifacts (such as the security resource claims SQL) live in
 # the project's Artifacts/ folder, because Versions/ is git-ignored and was
-# cleared above. Copy each file to the same relative path under $ArtifactsDir.
+# cleared above. Copy each file to the same relative path under $ArtifactsDir,
+# and fail rather than overwrite a file that MetaEd generated at that path.
 $HandAuthoredArtifactsDir = Join-Path $ProjectDir 'Artifacts'
 foreach ($file in Get-ChildItem -LiteralPath $HandAuthoredArtifactsDir -File -Recurse -Force) {
     $relativePath = [System.IO.Path]::GetRelativePath($HandAuthoredArtifactsDir, $file.FullName)
     $destination  = Join-Path $ArtifactsDir $relativePath
+    if (Test-Path -LiteralPath $destination) {
+        throw "Hand-authored artifact '$relativePath' would overwrite MetaEd output at '$destination'. Rename or move one of them."
+    }
     New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
-    Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+    Copy-Item -LiteralPath $file.FullName -Destination $destination
 }
 
 # 'ApiModel-EXTENSION.json' is a literal name that Ed-Fi-ODS v7.3.x requires

@@ -7,18 +7,24 @@ INSERT INTO dbo.ResourceClaims
             (ResourceName,
              ClaimName,
              ParentResourceClaimId)
-VALUES      ('courseSequenceDescriptor',
-             'http://ed-fi.org/ods/identity/claims/ed-fi-x/courseSequenceDescriptor',
-             (SELECT ResourceClaimId
-              FROM   dbo.ResourceClaims
-              WHERE  ResourceName = 'systemDescriptors'));
+SELECT 'courseSequenceDescriptor',
+       'http://ed-fi.org/ods/identity/claims/ed-fi-x/courseSequenceDescriptor',
+       (SELECT ResourceClaimId
+        FROM   dbo.ResourceClaims
+        WHERE  ResourceName = 'systemDescriptors')
+WHERE NOT EXISTS (SELECT 1
+                  FROM   dbo.ResourceClaims
+                  WHERE  ClaimName = 'http://ed-fi.org/ods/identity/claims/ed-fi-x/courseSequenceDescriptor');
 
 INSERT INTO dbo.ResourceClaims
             (ResourceName,
              ClaimName,
              ParentResourceClaimId)
-VALUES      ('studentCourseTranscript',
-             'http://ed-fi.org/ods/identity/claims/ed-fi-x/studentCourseTranscript',
-             (SELECT ResourceClaimId
-              FROM   dbo.ResourceClaims
-              WHERE  ResourceName = 'relationshipBasedData'));
+SELECT 'studentCourseTranscript',
+       'http://ed-fi.org/ods/identity/claims/ed-fi-x/studentCourseTranscript',
+       (SELECT ResourceClaimId
+        FROM   dbo.ResourceClaims
+        WHERE  ResourceName = 'relationshipBasedData')
+WHERE NOT EXISTS (SELECT 1
+                  FROM   dbo.ResourceClaims
+                  WHERE  ClaimName = 'http://ed-fi.org/ods/identity/claims/ed-fi-x/studentCourseTranscript');
