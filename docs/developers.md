@@ -13,6 +13,10 @@ is, see the [README](../README.md). For the CI design, see the
   together.
 - `EdFi.Ods.Extensions.EdFiX/`: the C# extension project that ODS/API CodeGen
   fills and that CI compiles.
+- `EdFi.Ods.Extensions.EdFiX/Artifacts/`: hand-authored artifacts, such as
+  the security resource claims SQL in `MsSql/Data/Security/` and
+  `PgSql/Data/Security/`. The build script copies them into the generated
+  `Versions/` folder.
 - `Directory.Packages.props`: sets `EdFiOdsPath`, the path to the
   `Ed-Fi-ODS` checkout, and imports its central package versions.
 - `NuGet.Config`: the NuGet sources (nuget.org and the Ed-Fi Azure Artifacts

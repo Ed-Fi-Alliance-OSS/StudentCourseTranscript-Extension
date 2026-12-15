@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
-    Copies MetaEd output into the extension project, runs ODS/API CodeGen, and
-    compiles the project. Used by CI and for local runs.
+    Copies MetaEd output and the project's hand-authored Artifacts/ files into
+    the extension project, runs ODS/API CodeGen, and compiles the project.
+    Used by CI and for local runs.
 
 .PARAMETER EdFiOdsPath
     Path to an Ed-Fi-ODS checkout (v7.3.2-patch1). The folder must be named
@@ -135,8 +136,8 @@ if ($WarningsNotAsErrors.Count -gt 0) {
     Write-Host "Exempt codes: $($WarningsNotAsErrors -join ', ') (triage only)"
 }
 
-# ---- Step 1: copy MetaEd output into the project --------------------------
-Write-Step 'Step 1/4: Copy MetaEd output into Versions/'
+# ---- Step 1: copy MetaEd output and Artifacts/ into the project -----------
+Write-Step 'Step 1/4: Copy MetaEd output and Artifacts/ into Versions/'
 
 $VersionsDir  = Join-Path $ProjectDir 'Versions'
 $ArtifactsDir = Join-Path $VersionsDir "$ExtensionVersion/Standard/$StandardVersion/Artifacts"
@@ -158,6 +159,21 @@ foreach ($key in $Targets.Keys) {
     foreach ($item in Get-ChildItem -LiteralPath $Sources[$key] -Force) {
         Copy-Item -LiteralPath $item.FullName -Destination $Targets[$key] -Recurse -Force
     }
+}
+
+# Hand-authored artifacts (such as the security resource claims SQL) live in
+# the project's Artifacts/ folder, because Versions/ is git-ignored and was
+# cleared above. Copy each file to the same relative path under $ArtifactsDir,
+# and fail rather than overwrite a file that MetaEd generated at that path.
+$HandAuthoredArtifactsDir = Join-Path $ProjectDir 'Artifacts'
+foreach ($file in Get-ChildItem -LiteralPath $HandAuthoredArtifactsDir -File -Recurse -Force) {
+    $relativePath = [System.IO.Path]::GetRelativePath($HandAuthoredArtifactsDir, $file.FullName)
+    $destination  = Join-Path $ArtifactsDir $relativePath
+    if (Test-Path -LiteralPath $destination) {
+        throw "Hand-authored artifact '$relativePath' would overwrite MetaEd output at '$destination'. Rename or move one of them."
+    }
+    New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+    Copy-Item -LiteralPath $file.FullName -Destination $destination
 }
 
 # 'ApiModel-EXTENSION.json' is a literal name that Ed-Fi-ODS v7.3.x requires
