@@ -72,7 +72,7 @@ Domain Entity StudentCourseTranscript
     domain entity EdFi.Section
         documentation "The section in which the student took the course."
         is optional
-        merge Section.CourseOffering.Session.SchoolYear with StudentAcademicRecord.SchoolYear
+        role name TranscriptSection
     descriptor EdFi.GradeLevel
         documentation "The student's grade level at the time the course was taken."
         is optional
