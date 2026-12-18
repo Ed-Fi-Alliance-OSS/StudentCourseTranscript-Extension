@@ -72,7 +72,7 @@ Domain Entity StudentCourseTranscript
     domain entity EdFi.Section
         documentation "The section in which the student took the course."
         is optional
-        role name TranscriptSection
+        role name Transcript
     descriptor EdFi.GradeLevel
         documentation "The student's grade level at the time the course was taken."
         is optional
