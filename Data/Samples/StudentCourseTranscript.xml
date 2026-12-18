@@ -41,7 +41,7 @@
         <FinalLetterGradeEarned>F</FinalLetterGradeEarned>
         <FinalNumericGradeEarned>35.00</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100104Trad222BIO12011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -66,7 +66,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2708: English 12, Part 1 of a two-part course taken in the Fall Semester. The identifier is an opaque SIS record ID. -->
@@ -110,7 +110,7 @@
         <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#Advanced Placement</CreditCategory>
         <FinalNumericGradeEarned>3.67</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100105Trad121ENG412011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -135,7 +135,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Twelfth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2708: English 12, Part 2 in the same term, section and course. Only the identifier and CourseSequence differ from Part 1. -->
@@ -179,7 +179,7 @@
         <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#Advanced Placement</CreditCategory>
         <FinalNumericGradeEarned>3.00</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100105Trad121ENG412011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -204,7 +204,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Twelfth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: Skyward-style positional identifier, no separators: Entity Code 001 + Course Code BIO + Section Code 04 + Grade Bucket Q1. -->
@@ -249,7 +249,7 @@
         <FinalLetterGradeEarned>B</FinalLetterGradeEarned>
         <FinalNumericGradeEarned>85.00</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100104Trad222BIO12011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -274,7 +274,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: same course and section, Grade Bucket Q2 within the same Fall term (grade bucket, not term). -->
@@ -319,7 +319,7 @@
         <FinalLetterGradeEarned>C</FinalLetterGradeEarned>
         <FinalNumericGradeEarned>79.00</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100104Trad222BIO12011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -344,7 +344,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: same identifier as the Q1 record above for a different student; the identity stays unique because it includes the StudentAcademicRecord. Failed attempt, no credit earned. -->
@@ -389,7 +389,7 @@
         <FinalLetterGradeEarned>F</FinalLetterGradeEarned>
         <FinalNumericGradeEarned>35.00</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100104Trad222BIO12011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -414,7 +414,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: Minimal payload: required elements only. No section, grades or other optional elements; the API must accept the record and return nulls/empty collections for everything else. -->
@@ -494,7 +494,7 @@
         <FinalLetterGradeEarned>A</FinalLetterGradeEarned>
         <FinalNumericGradeEarned>92.00</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100101Trad121ENG312011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -519,7 +519,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Eleventh grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: Multi-part course split across terms, Part 2 of 2: same student and course, Spring Semester section. Its identity is unique because both the identifier and the StudentAcademicRecord term differ. -->
@@ -564,7 +564,7 @@
         <FinalLetterGradeEarned>B</FinalLetterGradeEarned>
         <FinalNumericGradeEarned>86.00</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100101Trad121ENG322011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -589,7 +589,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Eleventh grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: Fully populated record: every optional scalar that applies to an in-district course, and each collection with two or more items (AcademicSubject, AlternativeCourseIdentificationCode, CreditCategory, PartialCourseTranscriptAwards). Credits carry CreditType and CreditConversion. The partial awards sum to EarnedCredits. -->
@@ -666,7 +666,7 @@
             <LetterGradeEarned>B+</LetterGradeEarned>
             <NumericGradeEarned>90</NumericGradeEarned>
         </PartialCourseTranscriptAwards>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100102Trad121ENG322011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -691,7 +691,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Eleventh grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: Course repeat: student 605391 failed BIO Part 1 in the Fall (identifier 001BIO04Q1 above) and retakes it in the Spring. CourseRepeatCode marks this attempt as the one counted in the grade average. -->
@@ -737,7 +737,7 @@
         <FinalLetterGradeEarned>C</FinalLetterGradeEarned>
         <FinalNumericGradeEarned>74.00</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Credit recovery</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100104Trad222BIO22011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -762,7 +762,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: Transfer credit with an external education organization reference: a dual-credit government course taken at a postsecondary institution that exists in the ODS (The University of Texas at Austin, 6000203). No section. The local course is the equivalent course; the university's own code and title are in the alternative elements. -->
@@ -910,7 +910,7 @@
         <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
         <FinalLetterGradeEarned>I</FinalLetterGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100104Trad222BIO22011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -935,7 +935,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Ninth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: Withdrawn attempt: the student withdrew from the section mid-term. Zero earned credits against attempted credits, withdrawal letter grade, no numeric grade. -->
@@ -979,7 +979,7 @@
         <CreditCategory>uri://ed-fi.org/CreditCategoryDescriptor#General</CreditCategory>
         <FinalLetterGradeEarned>W</FinalLetterGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100103Trad121ENG322011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -1004,7 +1004,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Eleventh grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: Credit by examination: credit awarded for passing an exam, with no section enrolment and no attempted credits. Pass/fail letter grade only. -->
@@ -1090,7 +1090,7 @@
         <FinalLetterGradeEarned>B+</FinalLetterGradeEarned>
         <FinalNumericGradeEarned>89.75</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590100104Trad120ENG222011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -1115,7 +1115,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Tenth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
     <!-- DATASTD-2734: Another school: a middle-school record (Grand Bend Middle School, 255901044), so EdOrg-based authorization can be tested with records from more than one school. -->
@@ -1160,7 +1160,7 @@
         <FinalLetterGradeEarned>B</FinalLetterGradeEarned>
         <FinalNumericGradeEarned>84.00</FinalNumericGradeEarned>
         <MethodCreditEarned>uri://ed-fi.org/MethodCreditEarnedDescriptor#Classroom credit</MethodCreditEarned>
-        <TranscriptSectionSectionReference>
+        <TranscriptSectionReference>
             <SectionIdentity>
                 <SectionIdentifier>25590104402Trad210MATH0622011</SectionIdentifier>
                 <CourseOfferingReference>
@@ -1185,7 +1185,7 @@
                     </CourseOfferingIdentity>
                 </CourseOfferingReference>
             </SectionIdentity>
-        </TranscriptSectionSectionReference>
+        </TranscriptSectionReference>
         <WhenTakenGradeLevel>uri://ed-fi.org/GradeLevelDescriptor#Sixth grade</WhenTakenGradeLevel>
     </StudentCourseTranscript>
 </InterchangeStudentTranscript>
